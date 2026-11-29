@@ -1,7 +1,18 @@
 import type { Song } from './songs';
 
 const section = (name: string, lines: string[]) => ({ name, lines });
-const song = (id: string, title: string, romanized: string, artist: string, key: string, sections: Song['sections'], category: Song['category'] = 'Slow'): Song => ({ id, title, romanized, artist, key, category, color: 'sage', sections });
+// Beat references are recorded in docs/song-beats.md. Missing entries are unverified.
+const beats: Record<string, string> = {
+  'duwa-ma-wage': '2/4', 'niyare': '6/8', 'pinna-male': '4/4', 'pita-rata-wisthara': '6/8',
+  'piyamanne': '4/4', 'sihina-dew-duwe': '4/4', 'sihina-genena-oba': '4/4',
+  'sudu-adumin': '4/4', 'surangana-wes-wala': '6/8', 'wijithaya-adaraye': '4/4',
+  'adaren-hitha-hinehe': '4/4', 'ananthayata-yanawamai': '4/4', 'awasara-natha-mata': '4/4',
+  'iwaru-thala': '4/4', 'mage-thotadi': '4/4',
+  'ra-tharakawo': '4/4', 'sulange-pawee': '4/4', 'upul-nuwan': '4/4',
+  'sanasuma': '4/4', 'hondama-de-thiyenne': '4/4', 'ra-ahase': '4/4',
+  'sanasennam-ma-adhithya': '4/4',
+};
+const song = (id: string, title: string, romanized: string, artist: string, key: string, sections: Song['sections'], category: Song['category'] = 'Slow'): Song => ({ id, title, romanized, artist, key, beat: beats[id], category, color: 'sage', sections });
 const arranged = (intro: string[], chorus: string[], verses: string[][], interlude = intro): Song['sections'] => [
   ...(intro.length ? [section('Intro', intro)] : []), section('Chorus', chorus),
   ...verses.flatMap((verse, i) => [...(interlude.length ? [section(i ? 'Interlude · repeat' : 'Interlude', interlude)] : []), section(`Verse ${i + 1}`, verse), section('Chorus · repeat', chorus)]),
