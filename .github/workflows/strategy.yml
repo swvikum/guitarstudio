@@ -1,0 +1,24 @@
+name: Manual product strategy
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: guitarstudio-ai-strategy
+  cancel-in-progress: false
+jobs:
+  strategy:
+    if: github.ref == 'refs/heads/main' && github.actor == 'swvikum'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Read-only product strategy
+        uses: openai/codex-action@306c6a196a99dcc6582530c396a19d2672d5e9ec # v1.14
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          permission-profile: ':read-only'
+          safety-strategy: drop-sudo
+          prompt-file: ai-team/prompts/strategy.md
