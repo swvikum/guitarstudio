@@ -17,9 +17,18 @@ const server = createServer(async (request, response) => {
     response.writeHead(200, { 'Content-Type': mime[extname(file)] ?? 'application/octet-stream', 'X-Content-Type-Options': 'nosniff', 'Content-Length': body.length });
     response.end(request.method === 'HEAD' ? undefined : body);
   } catch {
-    response.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Not found');
+    try {
+      const body = await readFile(resolve(root, '404.html'));
+      response.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'Content-Length': body.length });
+      response.end(request.method === 'HEAD' ? undefined : body);
+    } catch {
+      response.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end(request.method === 'HEAD' ? undefined : 'Not found');
+    }
   }
 });
 const port = Number(process.env.PORT ?? 3000);
 server.on('error', error => { console.error(error.message); process.exitCode = 1; });
-server.listen(port, '127.0.0.1', () => console.log(`GuitarStudio: http://127.0.0.1:${port}`));
+server.listen(port, '127.0.0.1', () => {
+  const address = server.address();
+  console.log(`GuitarStudio: http://127.0.0.1:${typeof address === 'object' && address ? address.port : port}`);
+});
