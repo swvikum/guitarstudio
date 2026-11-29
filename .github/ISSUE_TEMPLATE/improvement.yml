@@ -1,0 +1,21 @@
+name: Product improvement
+description: Propose a measurable change for GuitarStudio.
+title: "[Improvement]: "
+labels: []
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: User problem
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected outcome and acceptance criteria
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence, risks, dependencies and licensing
