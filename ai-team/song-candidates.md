@@ -8,10 +8,10 @@ Before transcription or publication: confirm the precise work and arrangement, a
 
 Research lead: https://chordslankalk.com/search_artist.php?artist=Clarence+Wijewardana
 
-- [ ] Adareta Kiyana Katha Bonda Unata — candidate; identity, duplicates and rights pending
-- [ ] Aetha Epita Hima Kanden Kandu Walawa — candidate; identity, duplicates and rights pending
-- [ ] Andura Ira — candidate; identity, duplicates and rights pending
-- [ ] Api Raaga Wayanawa — candidate; identity, duplicates and rights pending
+- [ ] Adareta Kiyana Katha Bonda Unata — candidate; identity, duplicates and rights pending. Catalogue sheet reports E, 6/8; [source](https://chordslankalk.com/index.php/song_view.php?song_id=29). Sheet arrangement and rights need review.
+- [ ] Aetha Epita Hima Kanden Kandu Walawa — candidate; identity, duplicates and rights pending. A sheet reports C, 3/4; [source](https://slchords.com/songs/Aetha_Epita). Arrangement and rights need review.
+- [ ] Andura Ira — candidate; identity, duplicates and rights pending. One sheet reports E, 6/8; [source](https://sindugahamu.com/song/110). Arrangement and rights need review.
+- [ ] Api Raaga Wayanawa — candidate; identity, duplicates and rights pending. One sheet reports F, 6/8 ([source](https://www.srilankanchords.com/2025/02/api-raaga-wayanawa-guitar-chords-clarence-wijewardana.html)); another displays 4/4 ([source](https://www.khmerchords.com/en/clarence-wijewardena/api-raga-wayanawa)). Beat and arrangement require review.
 - [ ] Aruna Kirana Sali — candidate; identity, duplicates and rights pending
 - [ ] Daiwaye Iranama Wee Athi — candidate; identity, duplicates and rights pending
 - [ ] Desa Piya Gath Kala Mata Mewenne Obe Ruwa — candidate; identity, duplicates and rights pending
