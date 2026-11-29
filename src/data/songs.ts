@@ -204,3 +204,25 @@ export const songs: Song[] = [
     { name: 'Chorus · repeat', lines: ['[E]මගේ පැල්පතේ මා අඳුරේ වෙලී [A]මා', 'තනියේ [B]ගැලී මා ගයමි [E]මෙසේ', 'කඳුළයි සිනහවයි ඔබගේ කතාව[A]යි', 'ගමනේ [B]ලතාවයි සිහිවේ [E]හදේ'] },
   ] },
 ];
+
+// User-supplied medley excerpts, offered as standalone sheets for review.
+// These are not complete recordings; do not infer missing verses or publication rights.
+const medleySource = songs.find(song => song.id === 'sanda-walawan-nonstop');
+if (!medleySource) throw new Error('Missing source medley for standalone excerpts');
+const medleyExcerpts: { id: string; title: string; romanized: string; key: string; part: number }[] = [
+  { id: 'sanda-walawan-excerpt', title: 'සඳ වළාවන් (නොනවතින ගී කොටස)', romanized: 'Sanda Walawan · medley excerpt', key: 'E', part: 1 },
+  { id: 'muwa-hasarali-sagare-excerpt', title: 'මුව හසරැලි සාගරේ (නොනවතින ගී කොටස)', romanized: 'Muwa Hasarali Sagare · medley excerpt', key: 'A', part: 2 },
+  { id: 'sudu-manike-excerpt', title: 'සුදු මැණිකේ (නොනවතින ගී කොටස)', romanized: 'Sudu Manike · medley excerpt', key: 'D', part: 3 },
+  { id: 'sanda-paane-excerpt', title: 'සඳ පානේ ගමන් යන්න (නොනවතින ගී කොටස)', romanized: 'Sanda Paane Gaman Yanna · medley excerpt', key: 'G', part: 4 },
+  { id: 'sanda-gilunath-excerpt', title: 'සඳ ගිලුණත් (නොනවතින ගී කොටස)', romanized: 'Sanda Gilunath · medley excerpt', key: 'C', part: 5 },
+];
+for (const excerpt of medleyExcerpts) {
+  const prefix = `Song ${excerpt.part} · `;
+  const sections = medleySource.sections
+    .filter(section => section.name.startsWith(prefix))
+    .map(section => ({ name: section.name.slice(prefix.length), lines: [...section.lines] }));
+  if (sections.length === 0 || songs.some(song => song.id === excerpt.id)) {
+    throw new Error(`Invalid or duplicate medley excerpt: ${excerpt.id}`);
+  }
+  songs.push({ id: excerpt.id, title: excerpt.title, romanized: excerpt.romanized, artist: 'Artist not verified · medley excerpt', category: 'Nonstop', key: excerpt.key, color: 'sage', sections });
+}
