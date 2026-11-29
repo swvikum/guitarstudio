@@ -5,7 +5,7 @@ description: Add real songs to the Lanka Chords songbook from a song link or use
 
 # Add new song
 
-Use this skill when asked to add a song to the `lanka-chords` app. Inspect the current song schema, player, and existing data before editing; do not assume they have remained unchanged.
+Use this skill when asked to add a song to the GuitarStudio app. Inspect the current song schema, player, and existing data before editing; do not assume they have remained unchanged.
 
 ## Source and song information
 
@@ -22,7 +22,7 @@ Use this skill when asked to add a song to the `lanka-chords` app. Inspect the c
 
 ## Sheet and performance order
 
-- Add a unique stable `id` in `lanka-chords/src/data/songs.ts`, plus the title, romanized title, artist, category, original key, beat, and other fields required by the current schema. Avoid duplicate songs and IDs. Keep existing songs intact unless the user asks otherwise.
+- Add a unique stable `id` in `src/data/songs.ts` or `src/data/additionalSongs.ts`, plus the title, romanized title, artist, category, original key, beat, and other fields required by the current schema. Avoid duplicate songs and IDs. Keep existing songs intact unless the user asks otherwise.
 - Encode each chord inline immediately before the corresponding lyric, e.g. `[G]first words [D]next words`. Use chord markers such as `[F#]`, `[G7]`, or `[C/G]` that `src/lib/music.mjs` can transpose. Preserve chord changes and their lyric alignment; do not treat section names, bar lines, or repeat markers as chords. Write instrumental bars as readable chord-marked lines. Check chords-only mode as well as lyrics mode where possible.
 - Arrange sections in the order a player will encounter them while scrolling. Repeat the full chorus after each verse when it is part of the arrangement, rather than relying on a distant chorus or a reference to scroll back. Place intro, interlude, and outro at their appropriate points. Preserve a reliable source or user-specified arrangement; if the actual order is not clear, use a sensible scroll-friendly order, state that it is an assumption, and allow correction. Do not invent lyrics or instrumental passages.
 - When the image labels the same verse multiple times, preserve the shown repetitions without inventing a new verse. If only part of a different version is visible, do not append it to the selected version; report the limitation. If adding a repeat after a verse differs from the source, identify that as a scrolling convenience rather than verified performance order.
@@ -30,5 +30,5 @@ Use this skill when asked to add a song to the `lanka-chords` app. Inspect the c
 
 ## Check and report
 
-- Run the relevant app checks from `lanka-chords` (at least `npm run typecheck` and appropriate existing tests), and inspect the running player if available. Check Sinhala rendering, song search and category filtering, chord alignment, transposition, repeated choruses, and the interlude in scroll order. If a check or browser is unavailable, report exactly what was and was not verified; do not claim a visual check from an HTTP response alone.
+- Run the relevant app checks from the repository root (at least `npm run typecheck` and appropriate existing tests), and inspect the running player if available. Check Sinhala rendering, song search and category filtering, chord alignment, transposition, repeated choruses, and the interlude in scroll order. If a check or browser is unavailable, report exactly what was and was not verified; do not claim a visual check from an HTTP response alone.
 - Report the added song, category and key, any inferred arrangement or transliteration, unknown metadata, and verification results. Do not claim that an estimate or source arrangement is the original recording's verified metadata.
