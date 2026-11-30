@@ -37,3 +37,5 @@ Beat values are time signatures reported by chord-sheet sources, not BPM. A sour
 | Tu Hi Meri Shab Hai, user-supplied Sinhala-script chord sheet | Unverified | [GSS School of Music](https://gssmusicschool.com/product/tu-hi-meri-shab-hai-gangster/) lists 4/4 for its A minor arrangement; the supplied sheet does not identify its meter, so the match is unconfirmed. |
 
 | Perfect, Ed Sheeran, G shapes with capo 1 | 12/8 | [Music to my Ears teaching chart](https://uploads.teachablecdn.com/attachments/Gz1lnPwzS96evSPBFZqo_Perfect.pdf) identifies 12/8 and capo 1; 6/8 patterns can be used for practice. |
+
+| Give Me Some Sunshine, user-supplied C arrangement | Unverified | [Acousterr](https://www.acousterr.com/tab/give-me-some-sunshine-chords-leads-3-idiots) provides a separate C chord arrangement; its meter could not be confirmed for the supplied sheet. |

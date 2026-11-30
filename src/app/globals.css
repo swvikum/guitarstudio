@@ -48,3 +48,6 @@
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
 
 .chord-line[lang="en"] .lyric { font-family: 'DM Sans', Arial, sans-serif; }
+
+.guitar-tab .section-lines { overflow-x: auto; }
+.guitar-tab .lyric { font-family: monospace !important; white-space: pre; }

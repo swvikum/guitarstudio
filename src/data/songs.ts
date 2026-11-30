@@ -3,9 +3,21 @@ import { additionalSongs } from './additionalSongs';
 export type Song = {
   id: string; title: string; romanized: string; artist: string; category: 'Baila' | 'Nonstop' | 'Slow' | 'Acoustic' | 'English' | 'Hindi';
   language?: 'en'; key: string; beat?: string; capo?: number; bpm?: number; duration?: string; color: string;
-  sections: { name: string; lines: string[] }[];
+  sections: { name: string; lines: string[]; kind?: 'tab' }[];
 };
 export const songs: Song[] = [
+  { id: 'give-me-some-sunshine', title: 'Give Me Some Sunshine', romanized: 'Give Me Some Sunshine', artist: 'Suraj Jagan & Sharman Joshi', category: 'Hindi', language: 'en', key: 'C', color: 'yellow', sections: [
+    {"name":"Intro · no chords","lines":["N.C. Sari umra hum mar-mar ke jee liye… Ek pal to ab hume jeene do… jeene do…","[C] [F] [C] [F] [C] [F] [C] [G]","[C] [F] [C] [F] [C] [F] [C] [G]"]},
+    {"name":"Pre-Chorus","lines":["[C]Sari umra [G]hum, [C]mar-mar ke [G]jee liye","Ek [C]pal to ab [G]humein [F]jeene do, [G]jeene do…","[C]Sari umra [G]hum, [C]mar-mar ke [G]jee liye","Ek [C]pal to ab [G]humein [F]jeene do, [G]jeene do…","[C]Na na na-[G]na… [C]na-na na na [G]na-na","[C]Na na na-[G]na… na [F]na na na na [G]na-naaa.."]},
+    {"name":"Chorus","lines":["[C]Give me some [G]sunshine","[C]Give me some [G]rain","[C]Give me [G]another chance","I wanna [F]grow up once a[G]gain…","[C]Give me some [G]sunshine","[C]Give me some [G]rain","[C]Give me [G]another chance","I wanna [F]grow up once a[G]gain… [C]"]},
+    {"name":"Bridge","lines":["[F]Kandho ko [C]kitabo ke bojh ne [F]jhukaya","[C]Rishwat dena to khud papa ne [F]sikhaya","[C]99% [F]marks laoge [G]to [C]ghadi, warna [F]chadi","[C]Likh-likh kar padha [F]hateli par","[C]Aplha, beta, gamma ka [F]chala","[C]Concentrated H2SO4 ne [F]pura, [C]pura bachpan [F]jala [G]dala"]},
+    {"name":"Verse","lines":["[C]Bachpan to [G]gaya, [C]jawani bhi [G]gayi","Ek [C]pal to ab [G]humein [F]jeene do [G]jeene do","[C]Bachpan to [G]gaya, [C]jawani bhi [G]gayi","Ek [C]pal to ab [G]humein [F]jeene do [G]jeene do..."]},
+    {"name":"Instrumental · tab (original pitch)","kind":"tab","lines":["e|-12-12---------------12-----------------|","B|-------13h15---13h15----13h15-----------|","G|----------------------------------------|","D|----------------------------------------|","A|----------------------------------------|","E|----------------------------------------|","e|-12-12----------------------------------|","B|-------13h15---13p12-10-13-13-10-15-----|","G|----------------------------------------|","D|----------------------------------------|","A|----------------------------------------|","E|----------------------------------------|"]},
+    {"name":"Pre-Chorus","lines":["[C]Sari umra [G]hum, [C]mar-mar ke [G]jee liye","Ek [C]pal to ab [G]humein [F]jeene do, [G]jeene do…","[C]Na na na-[G]na… [C]na-na na na [G]na-na","[C]Na na na-[G]na… na [F]na na na na [G]na-naaa.."]},
+    {"name":"Chorus","lines":["[C]Give me some [G]sunshine","[C]Give me some [G]rain","[C]Give me [G]another chance","I wanna [F]grow up once a[G]gain…","[C]Give me some [G]sunshine","[C]Give me some [G]rain","[C]Give me [G]another chance","I wanna [F]grow up once a[G]gain… [C]"]},
+    {"name":"Post-Chorus","lines":["[C]Na na na-[G]na… [C]na-na na na [G]na-na","[C]Na na na-[G]na… na [F]na na na na [G]na-naaa..","[C]Na na na-[G]na… [C]na-na na na [G]na-na","[C]Na na na-[G]na… na [F]na na na na [G]na-naaa.. [C]"]},
+    {"name":"Outro","lines":["[C] [G] [C] [G]","[C] [G] [C] [G]","[C] [G] [C] [G]","[C] [G] [C] [G] [C]"]},
+  ] },
   { id: 'perfect-ed-sheeran', title: 'Perfect', romanized: 'Perfect', artist: 'Ed Sheeran', category: 'English', language: 'en', key: 'G', capo: 1, beat: '12/8', color: 'blue', sections: [
     { name: "Intro", lines: ["[G]"] },
     { name: "Verse 1", lines: ["I found a [G]love for [Em]me","Darling, just [C]dive right in, and follow my [D]lead","Well, I found a [G]girl beautiful and [Em]sweet","I never [C]knew you were the someone waiting for [D]me"] },
