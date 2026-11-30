@@ -143,7 +143,7 @@ export const additionalSongs: Song[] = [
     ['[F#m] | - | [A] | - |', '[B] | - | [E] | [A] |', '[E] | [Asus2] | [E] | [Asus2] |', '[B7] | - | [E] |']
   )),
 
-  song('sihina-dew-duwe-screenshot', 'සිහින දෙව් දුවේ · විකල්ප සැකසුම', 'Sihina Dew Duwe · alternate arrangement', 'Milton Perera · alternate arrangement', 'G', [
+  song('sihina-dew-duwe-screenshot', 'සිහින දෙව් දුවේ', 'Sihina Dew Duwe', 'Milton Perera', 'G', [
     section('Intro', ['[G] | [Ebaug] | [Em] | [G] |']),
     section('Chorus', ['[G]සිහින දෙව් දුවේ [Em]ඔබට තුන් ලොවේ', '[C]එකම [G]නමයි මා [D]දන්නේ [D7]ඒ නම [G]ආදරේ', '[G] | - |', '[G]සඳෙහි ලප තියේ [Em]මලෙහි කටු තියේ', '[C]උපමා [G]නෑ [D]සසඳන්නේ [D7]ඔබේ නම [G]ආදරේ']),
     section('Interlude', ['[G] | [Bm] | [C] | [Am] | [D] | - | [D7] | [C] |', '[G] | - | [C] | [G] | [Am] | [D] | [D7] | [G] |']),
