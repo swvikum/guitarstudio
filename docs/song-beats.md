@@ -31,3 +31,5 @@ Beat values are time signatures reported by chord-sheet sources, not BPM. A sour
 | Nidi Nathi Raya, Sereena Venus version | 6/8 (slow) | [ChordslankaLK](https://chordslankalk.com/song_view.php?song_id=2190); other sources list 3/4, so confirm the performed arrangement. |
 | Hanga Gal Lene | 2/4 | [ChordslankaLK](https://chordslankalk.com/song_view.php?song_id=3114) |
 | Mage Pel Pathe | 4/4 | [ChordslankaLK](https://chordslankalk.com/song_view.php?song_id=1120) |
+
+| Sihina Dew Duwe, alternate arrangement | 4/4 | User-supplied chord-sheet image, 2026-11-30; also see [WTF Chords](https://wtfsrilanka.com/en/chords/song/770-sihina-dew-duwe). |
