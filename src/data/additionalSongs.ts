@@ -4,7 +4,7 @@ const section = (name: string, lines: string[]) => ({ name, lines });
 // Beat references are recorded in docs/song-beats.md. Missing entries are unverified.
 const beats: Record<string, string> = {
   'duwa-ma-wage': '2/4', 'niyare': '6/8', 'pinna-male': '4/4', 'pita-rata-wisthara': '6/8',
-  'piyamanne': '4/4', 'sihina-dew-duwe': '4/4', 'sihina-genena-oba': '4/4',
+  'piyamanne': '4/4', 'sihina-dew-duwe': '4/4', 'sihina-dew-duwe-screenshot': '4/4', 'sihina-genena-oba': '4/4',
   'sudu-adumin': '4/4', 'surangana-wes-wala': '6/8', 'wijithaya-adaraye': '4/4',
   'adaren-hitha-hinehe': '4/4', 'ananthayata-yanawamai': '4/4', 'awasara-natha-mata': '4/4',
   'iwaru-thala': '4/4', 'mage-thotadi': '4/4',
@@ -142,4 +142,14 @@ export const additionalSongs: Song[] = [
     [['[E]පාට ඉතිරෙන [Asus2]දේදුන්නක හැඩ [E] [Asus2]', '[E]පාවෙන සුළඟේ [Asus2]යන් නා බොඳවී [B7]', '[E]ලෝකය ගැන [Asus2]ඔබ දකින හිත [E] [Asus2]', '[E]පාට පාට දේදුන්නක් වාගේ [Asus2] [B7]', '[E]සැනසෙන්නම් මා [A]නුඹ ළඟ නම්', '[E]හැම මොහොතෙම', '[A]හඳුන ගන්නට [E]ජීවිතයම [A] [B7]', '[E]සරලයි නම් මා නුඹ හා [A]ගෙවන කාලය [E] [Asus2]', '[E]සෙනෙහස විඳ [A]පිපිලෙයි සිත [B7]']],
     ['[F#m] | - | [A] | - |', '[B] | - | [E] | [A] |', '[E] | [Asus2] | [E] | [Asus2] |', '[B7] | - | [E] |']
   )),
+
+  song('sihina-dew-duwe-screenshot', 'සිහින දෙව් දුවේ', 'Sihina Dew Duwe', 'Milton Perera', 'G', [
+    section('Intro', ['[G] | [Ebaug] | [Em] | [G] |']),
+    section('Chorus', ['[G]සිහින දෙව් දුවේ [Em]ඔබට තුන් ලොවේ', '[C]එකම [G]නමයි මා [D]දන්නේ [D7]ඒ නම [G]ආදරේ', '[G] | - |', '[G]සඳෙහි ලප තියේ [Em]මලෙහි කටු තියේ', '[C]උපමා [G]නෑ [D]සසඳන්නේ [D7]ඔබේ නම [G]ආදරේ']),
+    section('Interlude', ['[G] | [Bm] | [C] | [Am] | [D] | - | [D7] | [C] |', '[G] | - | [C] | [G] | [Am] | [D] | [D7] | [G] |']),
+    section('Verse 1', ['[G]චන්දන [Bm]දියෙන් [G]දොවාලා', '[G]ඔය නළලෙ [Bm]අත [G]තියා', '[C]මම ඔබ ළඟයි [Abaug]කියලා [Am]', '[D]දෙම් ලේ වලින් [D7]ලියලා [G]']),
+    section('Chorus · repeat', ['[G]සිහින දෙව් දුවේ [Em]ඔබට තුන් ලොවේ', '[C]එකම [G]නමයි මා [D]දන්නේ [D7]ඒ නම [G]ආදරේ', '[G] | - |', '[G]සඳෙහි ලප තියේ [Em]මලෙහි කටු තියේ', '[C]උපමා [G]නෑ [D]සසඳන්නේ [D7]ඔබේ නම [G]ආදරේ']),
+    section('Verse 2', ['[G]කල්‍යාණි [Bm]නමට අන [G]පෙම්', '[G]දිවි බඳුන [Bm]පුදකරන්නම් [G]', '[C]ඉපදුණු බවෙක [Abaug]කිසියම් [Am]', '[D]මුළු සසරදිම [D7]ඔබෙයි මම් [G]', '[G]අවසාන [Bm]මොහොත [G]වේවා', '[G]ඔබ ළඟදී [Bm]ළඟා [G]වේවා', '[C]ගිනි නැතිව මා [Abaug]දැවේවා [Am]', '[D]සිහිවටන එහි [D7]මැවේවා [G]']),
+    section('Chorus · repeat', ['[G]සිහින දෙව් දුවේ [Em]ඔබට තුන් ලොවේ', '[C]එකම [G]නමයි මා [D]දන්නේ [D7]ඒ නම [G]ආදරේ', '[G] | - |', '[G]සඳෙහි ලප තියේ [Em]මලෙහි කටු තියේ', '[C]උපමා [G]නෑ [D]සසඳන්නේ [D7]ඔබේ නම [G]ආදරේ']),
+  ]),
 ];

@@ -1,11 +1,99 @@
 import { additionalSongs } from './additionalSongs';
 
 export type Song = {
-  id: string; title: string; romanized: string; artist: string; category: 'Baila' | 'Nonstop' | 'Slow' | 'Acoustic';
-  key: string; beat?: string; capo?: number; bpm?: number; duration?: string; color: string;
-  sections: { name: string; lines: string[] }[];
+  id: string; title: string; romanized: string; artist: string; category: 'Baila' | 'Nonstop' | 'Slow' | 'Acoustic' | 'English' | 'Hindi';
+  language?: 'en'; key: string; beat?: string; capo?: number; bpm?: number; duration?: string; color: string;
+  sections: { name: string; lines: string[]; kind?: 'tab' }[];
 };
 export const songs: Song[] = [
+  { id: 'give-me-some-sunshine', title: 'Give Me Some Sunshine', romanized: 'Give Me Some Sunshine', artist: 'Suraj Jagan & Sharman Joshi', category: 'Hindi', language: 'en', key: 'C', color: 'yellow', sections: [
+    {"name":"Intro · no chords","lines":["N.C. Sari umra hum mar-mar ke jee liye… Ek pal to ab hume jeene do… jeene do…","[C] [F] [C] [F] [C] [F] [C] [G]","[C] [F] [C] [F] [C] [F] [C] [G]"]},
+    {"name":"Pre-Chorus","lines":["[C]Sari umra [G]hum, [C]mar-mar ke [G]jee liye","Ek [C]pal to ab [G]humein [F]jeene do, [G]jeene do…","[C]Sari umra [G]hum, [C]mar-mar ke [G]jee liye","Ek [C]pal to ab [G]humein [F]jeene do, [G]jeene do…","[C]Na na na-[G]na… [C]na-na na na [G]na-na","[C]Na na na-[G]na… na [F]na na na na [G]na-naaa.."]},
+    {"name":"Chorus","lines":["[C]Give me some [G]sunshine","[C]Give me some [G]rain","[C]Give me [G]another chance","I wanna [F]grow up once a[G]gain…","[C]Give me some [G]sunshine","[C]Give me some [G]rain","[C]Give me [G]another chance","I wanna [F]grow up once a[G]gain… [C]"]},
+    {"name":"Bridge","lines":["[F]Kandho ko [C]kitabo ke bojh ne [F]jhukaya","[C]Rishwat dena to khud papa ne [F]sikhaya","[C]99% [F]marks laoge [G]to [C]ghadi, warna [F]chadi","[C]Likh-likh kar padha [F]hateli par","[C]Aplha, beta, gamma ka [F]chala","[C]Concentrated H2SO4 ne [F]pura, [C]pura bachpan [F]jala [G]dala"]},
+    {"name":"Verse","lines":["[C]Bachpan to [G]gaya, [C]jawani bhi [G]gayi","Ek [C]pal to ab [G]humein [F]jeene do [G]jeene do","[C]Bachpan to [G]gaya, [C]jawani bhi [G]gayi","Ek [C]pal to ab [G]humein [F]jeene do [G]jeene do..."]},
+    {"name":"Instrumental · tab (original pitch)","kind":"tab","lines":["e|-12-12---------------12-----------------|","B|-------13h15---13h15----13h15-----------|","G|----------------------------------------|","D|----------------------------------------|","A|----------------------------------------|","E|----------------------------------------|","e|-12-12----------------------------------|","B|-------13h15---13p12-10-13-13-10-15-----|","G|----------------------------------------|","D|----------------------------------------|","A|----------------------------------------|","E|----------------------------------------|"]},
+    {"name":"Pre-Chorus","lines":["[C]Sari umra [G]hum, [C]mar-mar ke [G]jee liye","Ek [C]pal to ab [G]humein [F]jeene do, [G]jeene do…","[C]Na na na-[G]na… [C]na-na na na [G]na-na","[C]Na na na-[G]na… na [F]na na na na [G]na-naaa.."]},
+    {"name":"Chorus","lines":["[C]Give me some [G]sunshine","[C]Give me some [G]rain","[C]Give me [G]another chance","I wanna [F]grow up once a[G]gain…","[C]Give me some [G]sunshine","[C]Give me some [G]rain","[C]Give me [G]another chance","I wanna [F]grow up once a[G]gain… [C]"]},
+    {"name":"Post-Chorus","lines":["[C]Na na na-[G]na… [C]na-na na na [G]na-na","[C]Na na na-[G]na… na [F]na na na na [G]na-naaa..","[C]Na na na-[G]na… [C]na-na na na [G]na-na","[C]Na na na-[G]na… na [F]na na na na [G]na-naaa.. [C]"]},
+    {"name":"Outro","lines":["[C] [G] [C] [G]","[C] [G] [C] [G]","[C] [G] [C] [G]","[C] [G] [C] [G] [C]"]},
+  ] },
+  { id: 'perfect-ed-sheeran', title: 'Perfect', romanized: 'Perfect', artist: 'Ed Sheeran', category: 'English', language: 'en', key: 'G', capo: 1, beat: '12/8', color: 'blue', sections: [
+    { name: "Intro", lines: ["[G]"] },
+    { name: "Verse 1", lines: ["I found a [G]love for [Em]me","Darling, just [C]dive right in, and follow my [D]lead","Well, I found a [G]girl beautiful and [Em]sweet","I never [C]knew you were the someone waiting for [D]me"] },
+    { name: "Pre-Chorus", lines: ["Cause we were just kids when we fell in [G]love","Not knowing what it [Em]was, I will not [C]give you up this [G]ti-[D]ime","Darling just [G]kiss me slow, your heart is [Em]all I own","And in your [C]eyes you're holding [D]mine"] },
+    { name: "Chorus", lines: ["Baby, [Em]I'm [C]dancing in the [G]dark, with [D]you between my [Em]arms","[C]Barefoot on the [G]grass, [D]listening to our favourite [Em]song","When you [C]said you looked a [G]mess, I whispered [D]underneath my [Em]breath","But you [C]heard it, darling [G]you look [D]perfect to[G]night"] },
+    { name: "Interlude", lines: ["| ([G]) [D/F#] [Em] [D] | [C] [D] |"] },
+    { name: "Verse 2", lines: ["Well, I found a [G]woman, stronger than [Em]anyone I know","She shares my [C]dreams, I hope that someday I'll share her [D]home","I found a [G]love, to carry [Em]more than just my secrets","To carry [C]love, to carry children of our [D]own"] },
+    { name: "Pre-Chorus", lines: ["We are still kids, but we're [G]so in love, fighting [Em]against all odds","I know we'll [C]be alright this [G]ti-[D]ime","Darling just [G]hold my hand, be my girl, I'll [Em]be your man","I see my [C]future in your [D]eyes"] },
+    { name: "Chorus", lines: ["Baby, [Em]I'm [C]dancing in the [G]dark, with [D]you between my [Em]arms","[C]Barefoot on the [G]grass, [D]listening to our favourite [Em]song","When I [C]saw you in that [G]dress, looking so [D]beautiful","I [Em]don't deserve [C]this, darling [G]you look [D]perfect to[G]night"] },
+    { name: "Interlude", lines: ["| ([G]) | [G] | [Em] | % |","| [C] | % | [D] | % |"] },
+    { name: "Chorus", lines: ["Baby, [Em]I'm [C]dancing in the [G]dark, with [D]you between my [Em]arms","[C]Barefoot on the [G]grass, [D]listening to our favourite [Em]song","I have [C]faith in what I [G]see, now I [D]know I have met an [Em]angel","In [C]person, and [G]she looks [D]perfect"] },
+    { name: "Outro", lines: ["I [G/B]don't deserve [C]this, you look [Dsus4]perfect [D]to[G]night","| ([G]) [D/F#] [Em] [D] | [C] [D] | [G]"] },
+  ] },
+  { id: 'tu-hi-meri-shab-hai', title: 'තු හී මේරි ශබ් හේ', romanized: 'Tu Hi Meri Shab Hai', artist: 'KK', category: 'Hindi', key: 'Am', color: 'blue', sections: [
+    { name: 'Intro · 2×', lines: ["[Am] / [Em] / [F] / [Am]"] },
+    { name: 'Chorus', lines: ["[Am]තුහි මේරි ශබ් හේ - [G]සුබා හේ","[F]තුහි දින් හේ මේරා [Am]","[Am]තුහි මේරා රබ් හේ - [G]ජහාන් හේ","[F]තුහි මේරි දුනියා [Am]","[Am]තු වක්ත් මේරේ ලියේ [G]","[F]මෛ හූන් තේරා ලම්හා [Am]","[Am]කෛසේ රහේගා භලා [G]","[F]හෝකේ තු මුඣ්සේ ජුදා [Am]","[Am]හෝ [G]ඕ [F]ඕ [Am]ඕ //"] },
+    { name: 'Verse 1', lines: ["[Am]ආඛේන් තේරි ශබ්නමී [Em]","[G]චෙහෙරා තේරා ආයිනා [Am]","[Am]තූ හේයි උදාසී භරී [Em]","[G]කෝයි හසී දාස්තා [Am]","හෝ... ආඛේන් තේරි ශබ්නමී","[Am]දිල් මේ හේ ක්‍යා [D]","[Am]කුච් තෝ බතා [D]","[Am]කියුන් හේ භලා [G]","[Em]කුද් සේ ඛෆා [Am]","[Am]හෝ [G]ඕ [F]ඕ [Am]ඕ //"] },
+    { name: 'Chorus', lines: ["[Am]තුහි මේරි ශබ් හේ - [G]සුබා හේ","[F]තුහි දින් හේ මේරා [Am]","[Am]තුහි මේරා රබ් හේ - [G]ජහාන් හේ","[F]තුහි මේරි දුනියා [Am]","[Am]තු වක්ත් මේරේ ලියේ [G]","[F]මෛ හූන් තේරා ලම්හා [Am]","[Am]කෛසේ රහේගා භලා [G]","[F]හෝකේ තු මුඣ්සේ ජුදා [Am]","[Am]හෝ [G]ඕ [F]ඕ [Am]ඕ //"] },
+    { name: 'Verse 2', lines: ["[Am]ආඛෝන්සේ පඪ්කේ තුඣේ [Em]","[G]දිල් පේ මෛනේ ලිඛා [Am]","[Am]තු බන්ගයා හේ මේරේ [Em]","[G]ජීනේ කී ඒක් වජා [Am]","හෝ... ආඛෝන්සේ පඪ්කේ තුඣේ","[Am]තේරී හසී [D]","[Am]තේරී අදා [D]","[Am]ආරෝන්සේ හේ [G]","[Em]බිල්කුල් ජුදා [Am]","[Am]හෝ [G]ඕ [F]ඕ [Am]ඕ //"] },
+    { name: 'Chorus', lines: ["[Am]තුහි මේරි ශබ් හේ - [G]සුබා හේ","[F]තුහි දින් හේ මේරා [Am]","[Am]තුහි මේරා රබ් හේ - [G]ජහාන් හේ","[F]තුහි මේරි දුනියා [Am]","[Am]තු වක්ත් මේරේ ලියේ [G]","[F]මෛ හූන් තේරා ලම්හා [Am]","[Am]කෛසේ රහේගා භලා [G]","[F]හෝකේ තු මුඣ්සේ ජුදා [Am]","[Am]හෝ [G]ඕ [F]ඕ [Am]ඕ //"] },
+  ] },
+  { id: 'down-under', title: 'Down Under', romanized: 'Down Under', artist: 'Men at Work', category: 'English', language: 'en', key: 'Bm', color: 'yellow', sections: [
+    { name: 'Intro · 2×', lines: ['[Bm] | [A] | [Bm] | [G] [A] |'] },
+    { name: 'Verse 1', lines: [
+      '[Bm]Travelling in a [A]fried-out [Bm]Kombi [G] [A]',
+      '[Bm]On a hippy [A]trail, head full of [Bm]zombie [G] [A]',
+      '[Bm]I met a strange [A]lady, [Bm]she made me [G]nervous [A]',
+      '[Bm]She took me in and [A]gave me [Bm]breakfast, [G]and she [A]said',
+    ] },
+    { name: 'Chorus', lines: [
+      '[D]Do you come from a [A]land down [Bm]under [G] [A]',
+      '[D]Where women [A]glow, and men [Bm]plunder? [G] [A]',
+      "[D]Can't you hear, can't you hear the [A]thunder? [Bm] [G] [A]",
+      '[D]You better run, you better [A]take [Bm]cover [G] [A]',
+    ] },
+    { name: 'Interlude · 2×', lines: ['[Bm] | [A] | [Bm] | [G] [A] |'] },
+    { name: 'Verse 2', lines: [
+      '[Bm]Buying bread from a [A]man in [Bm]Brussels, [G]he was [A]',
+      '[Bm]Six foot four and [A]full of [Bm]muscles [G] [A]',
+      '[Bm]I said: do you [A]speak-a my [Bm]language? [G] [A]',
+      '[Bm]He just smiled and [A]gave me a [Bm]Vegemite sandwich, [G]and he [A]said',
+    ] },
+    { name: 'Chorus', lines: [
+      '[D]I come from a [A]land down [Bm]under [G] [A]',
+      '[D]Where beer does [A]flow and men [Bm]chunder [G] [A]',
+      "[D]Can't you hear, can't you hear the [A]thunder? [Bm] [G] [A]",
+      '[D]You better run, you better [A]take [Bm]cover [G]yee-[A]ah',
+    ] },
+    { name: 'Instrumental', lines: ['[Bm] | [A] | [Bm] | [G] [A] |  (4×)', '[D] | [A] | [Bm] | [G] [A] |  (2×)'] },
+    { name: 'Verse 3', lines: [
+      '[Bm]Lying in a [A]den in [Bm]Bombay [G] [A]',
+      '[Bm]With a slack [A]jaw and not much to [Bm]say [G] [A]',
+      '[Bm]I said to the [A]man: are you trying to [Bm]tempt me? [G] [A]',
+      '[Bm]Because I come from the [A]land of [Bm]plenty, [G]and he [A]said',
+    ] },
+    { name: 'Chorus', lines: [
+      '[D]Do you come from a [A]land down [Bm]under [G]yee-[A]yah',
+      '[D]Where women [A]glow, and men [Bm]plunder? [G] [A]',
+      "[D]Can't you hear, can't you hear the [A]thunder? [Bm] [G]yee-[A]ah",
+      '[D]You better run, you better [A]take [Bm]cover [G]We [A]are',
+    ] },
+    { name: 'Outro', lines: [
+      '[D]Living in a [A]land down [Bm]under [G] [A]',
+      '[D]Where women [A]glow, and men [Bm]plunder? [G] [A]',
+      "[D]Can't you hear, can't you hear the [A]thunder? [Bm] [G] [A]",
+      '[D]You better run, you better [A]take [Bm]cover [G] [A]',
+      '[D]Living in a [A]land down [Bm]under [G] [A]',
+      '[D]Where women [A]glow, and men [Bm]plunder [G] [A]',
+      "[D]Can't you hear, can't you hear the [A]thunder? [Bm] [G]Ooh [A]yeah",
+      '[D]You better run, you better [A]take [Bm]cover [G]We [A]are',
+      '[D]Living in a [A]land down [Bm]under [G] [A]',
+      '[D]Where women [A]glow, and men [Bm]plunder? [G] [A]',
+      "[D]Can't you hear, can't you hear the [A]thunder? [Bm] [G] [A]",
+      '[D]You better run, you better [A]take [Bm]cover [G] [A] ..fade',
+    ] },
+  ] },
   { id: 'suraliyaka-wage-nonstop', title: 'සුරලියක වගේ නොනවතින ගීත', romanized: 'Suraliyaka Wage Nonstop', artist: 'Nonstop medley', category: 'Nonstop', key: 'A', color: 'yellow', sections: [
     { name: 'Song 1 · Intro · A', lines: ['[A] | - | - | - |', '- | - | [E] | - |', '[Bm] | - | [E] | - |', '- | [E7] | [A] | - |'] },
     { name: 'Song 1 · Chorus', lines: ['[A]සුරලියක වගේ රුවිනා', 'මුදු ගතිගුණ හරි අගනා [E]', '[D]පොඩි කාලේ සිටන් මම ආවේ සොයන් [A]', '[E]ලස්සන රන් එතනා [A]', '[D]පොඩි කාලේ සිටන් මම ආවේ සොයන් [A]', '[E]ලස්සන රන් එතනා [A]'] },

@@ -31,3 +31,11 @@ Beat values are time signatures reported by chord-sheet sources, not BPM. A sour
 | Nidi Nathi Raya, Sereena Venus version | 6/8 (slow) | [ChordslankaLK](https://chordslankalk.com/song_view.php?song_id=2190); other sources list 3/4, so confirm the performed arrangement. |
 | Hanga Gal Lene | 2/4 | [ChordslankaLK](https://chordslankalk.com/song_view.php?song_id=3114) |
 | Mage Pel Pathe | 4/4 | [ChordslankaLK](https://chordslankalk.com/song_view.php?song_id=1120) |
+
+| Sihina Dew Duwe, alternate arrangement | 4/4 | User-supplied chord-sheet image, 2026-11-30; also see [WTF Chords](https://wtfsrilanka.com/en/chords/song/770-sihina-dew-duwe). |
+
+| Tu Hi Meri Shab Hai, user-supplied Sinhala-script chord sheet | Unverified | [GSS School of Music](https://gssmusicschool.com/product/tu-hi-meri-shab-hai-gangster/) lists 4/4 for its A minor arrangement; the supplied sheet does not identify its meter, so the match is unconfirmed. |
+
+| Perfect, Ed Sheeran, G shapes with capo 1 | 12/8 | [Music to my Ears teaching chart](https://uploads.teachablecdn.com/attachments/Gz1lnPwzS96evSPBFZqo_Perfect.pdf) identifies 12/8 and capo 1; 6/8 patterns can be used for practice. |
+
+| Give Me Some Sunshine, user-supplied C arrangement | Unverified | [Acousterr](https://www.acousterr.com/tab/give-me-some-sunshine-chords-leads-3-idiots) provides a separate C chord arrangement; its meter could not be confirmed for the supplied sheet. |
