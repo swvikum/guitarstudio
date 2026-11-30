@@ -33,3 +33,5 @@ Beat values are time signatures reported by chord-sheet sources, not BPM. A sour
 | Mage Pel Pathe | 4/4 | [ChordslankaLK](https://chordslankalk.com/song_view.php?song_id=1120) |
 
 | Sihina Dew Duwe, alternate arrangement | 4/4 | User-supplied chord-sheet image, 2026-11-30; also see [WTF Chords](https://wtfsrilanka.com/en/chords/song/770-sihina-dew-duwe). |
+
+| Tu Hi Meri Shab Hai, user-supplied Sinhala-script chord sheet | Unverified | [GSS School of Music](https://gssmusicschool.com/product/tu-hi-meri-shab-hai-gangster/) lists 4/4 for its A minor arrangement; the supplied sheet does not identify its meter, so the match is unconfirmed. |

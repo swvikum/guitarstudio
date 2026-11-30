@@ -11,7 +11,7 @@ import { parseLine, transposeChord } from '@/lib/music.mjs';
 type Tab = 'library' | 'saved' | 'sets';
 type Settings = { offset: number; speed: number; font: number; chordsOnly: boolean };
 const defaults: Settings = { offset: 0, speed: 8, font: 19, chordsOnly: false };
-const categories = ['All songs', 'Baila', 'Nonstop', 'Slow', 'Acoustic', 'English'] as const;
+const categories = ['All songs', 'Baila', 'Nonstop', 'Slow', 'Acoustic', 'English', 'Hindi'] as const;
 const keys = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 const knownIds = new Set(songs.map(s => s.id));
 const clamp = (v: unknown, low: number, high: number, fallback: number) => typeof v === 'number' && Number.isFinite(v) ? Math.max(low, Math.min(high, v)) : fallback;

@@ -1,11 +1,19 @@
 import { additionalSongs } from './additionalSongs';
 
 export type Song = {
-  id: string; title: string; romanized: string; artist: string; category: 'Baila' | 'Nonstop' | 'Slow' | 'Acoustic' | 'English';
+  id: string; title: string; romanized: string; artist: string; category: 'Baila' | 'Nonstop' | 'Slow' | 'Acoustic' | 'English' | 'Hindi';
   language?: 'en'; key: string; beat?: string; capo?: number; bpm?: number; duration?: string; color: string;
   sections: { name: string; lines: string[] }[];
 };
 export const songs: Song[] = [
+  { id: 'tu-hi-meri-shab-hai', title: 'තු හී මේරි ශබ් හේ', romanized: 'Tu Hi Meri Shab Hai', artist: 'KK', category: 'Hindi', key: 'Am', color: 'blue', sections: [
+    { name: 'Intro · 2×', lines: ["[Am] / [Em] / [F] / [Am]"] },
+    { name: 'Chorus', lines: ["[Am]තුහි මේරි ශබ් හේ - [G]සුබා හේ","[F]තුහි දින් හේ මේරා [Am]","[Am]තුහි මේරා රබ් හේ - [G]ජහාන් හේ","[F]තුහි මේරි දුනියා [Am]","[Am]තු වක්ත් මේරේ ලියේ [G]","[F]මෛ හූන් තේරා ලම්හා [Am]","[Am]කෛසේ රහේගා භලා [G]","[F]හෝකේ තු මුඣ්සේ ජුදා [Am]","[Am]හෝ [G]ඕ [F]ඕ [Am]ඕ //"] },
+    { name: 'Verse 1', lines: ["[Am]ආඛේන් තේරි ශබ්නමී [Em]","[G]චෙහෙරා තේරා ආයිනා [Am]","[Am]තූ හේයි උදාසී භරී [Em]","[G]කෝයි හසී දාස්තා [Am]","හෝ... ආඛේන් තේරි ශබ්නමී","[Am]දිල් මේ හේ ක්‍යා [D]","[Am]කුච් තෝ බතා [D]","[Am]කියුන් හේ භලා [G]","[Em]කුද් සේ ඛෆා [Am]","[Am]හෝ [G]ඕ [F]ඕ [Am]ඕ //"] },
+    { name: 'Chorus', lines: ["[Am]තුහි මේරි ශබ් හේ - [G]සුබා හේ","[F]තුහි දින් හේ මේරා [Am]","[Am]තුහි මේරා රබ් හේ - [G]ජහාන් හේ","[F]තුහි මේරි දුනියා [Am]","[Am]තු වක්ත් මේරේ ලියේ [G]","[F]මෛ හූන් තේරා ලම්හා [Am]","[Am]කෛසේ රහේගා භලා [G]","[F]හෝකේ තු මුඣ්සේ ජුදා [Am]","[Am]හෝ [G]ඕ [F]ඕ [Am]ඕ //"] },
+    { name: 'Verse 2', lines: ["[Am]ආඛෝන්සේ පඪ්කේ තුඣේ [Em]","[G]දිල් පේ මෛනේ ලිඛා [Am]","[Am]තු බන්ගයා හේ මේරේ [Em]","[G]ජීනේ කී ඒක් වජා [Am]","හෝ... ආඛෝන්සේ පඪ්කේ තුඣේ","[Am]තේරී හසී [D]","[Am]තේරී අදා [D]","[Am]ආරෝන්සේ හේ [G]","[Em]බිල්කුල් ජුදා [Am]","[Am]හෝ [G]ඕ [F]ඕ [Am]ඕ //"] },
+    { name: 'Chorus', lines: ["[Am]තුහි මේරි ශබ් හේ - [G]සුබා හේ","[F]තුහි දින් හේ මේරා [Am]","[Am]තුහි මේරා රබ් හේ - [G]ජහාන් හේ","[F]තුහි මේරි දුනියා [Am]","[Am]තු වක්ත් මේරේ ලියේ [G]","[F]මෛ හූන් තේරා ලම්හා [Am]","[Am]කෛසේ රහේගා භලා [G]","[F]හෝකේ තු මුඣ්සේ ජුදා [Am]","[Am]හෝ [G]ඕ [F]ඕ [Am]ඕ //"] },
+  ] },
   { id: 'down-under', title: 'Down Under', romanized: 'Down Under', artist: 'Men at Work', category: 'English', language: 'en', key: 'Bm', color: 'yellow', sections: [
     { name: 'Intro · 2×', lines: ['[Bm] | [A] | [Bm] | [G] [A] |'] },
     { name: 'Verse 1', lines: [
