@@ -35,3 +35,5 @@ Beat values are time signatures reported by chord-sheet sources, not BPM. A sour
 | Sihina Dew Duwe, alternate arrangement | 4/4 | User-supplied chord-sheet image, 2026-11-30; also see [WTF Chords](https://wtfsrilanka.com/en/chords/song/770-sihina-dew-duwe). |
 
 | Tu Hi Meri Shab Hai, user-supplied Sinhala-script chord sheet | Unverified | [GSS School of Music](https://gssmusicschool.com/product/tu-hi-meri-shab-hai-gangster/) lists 4/4 for its A minor arrangement; the supplied sheet does not identify its meter, so the match is unconfirmed. |
+
+| Perfect, Ed Sheeran, G shapes with capo 1 | 12/8 | [Music to my Ears teaching chart](https://uploads.teachablecdn.com/attachments/Gz1lnPwzS96evSPBFZqo_Perfect.pdf) identifies 12/8 and capo 1; 6/8 patterns can be used for practice. |

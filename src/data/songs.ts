@@ -6,6 +6,19 @@ export type Song = {
   sections: { name: string; lines: string[] }[];
 };
 export const songs: Song[] = [
+  { id: 'perfect-ed-sheeran', title: 'Perfect', romanized: 'Perfect', artist: 'Ed Sheeran', category: 'English', language: 'en', key: 'G', capo: 1, beat: '12/8', color: 'blue', sections: [
+    { name: "Intro", lines: ["[G]"] },
+    { name: "Verse 1", lines: ["I found a [G]love for [Em]me","Darling, just [C]dive right in, and follow my [D]lead","Well, I found a [G]girl beautiful and [Em]sweet","I never [C]knew you were the someone waiting for [D]me"] },
+    { name: "Pre-Chorus", lines: ["Cause we were just kids when we fell in [G]love","Not knowing what it [Em]was, I will not [C]give you up this [G]ti-[D]ime","Darling just [G]kiss me slow, your heart is [Em]all I own","And in your [C]eyes you're holding [D]mine"] },
+    { name: "Chorus", lines: ["Baby, [Em]I'm [C]dancing in the [G]dark, with [D]you between my [Em]arms","[C]Barefoot on the [G]grass, [D]listening to our favourite [Em]song","When you [C]said you looked a [G]mess, I whispered [D]underneath my [Em]breath","But you [C]heard it, darling [G]you look [D]perfect to[G]night"] },
+    { name: "Interlude", lines: ["| ([G]) [D/F#] [Em] [D] | [C] [D] |"] },
+    { name: "Verse 2", lines: ["Well, I found a [G]woman, stronger than [Em]anyone I know","She shares my [C]dreams, I hope that someday I'll share her [D]home","I found a [G]love, to carry [Em]more than just my secrets","To carry [C]love, to carry children of our [D]own"] },
+    { name: "Pre-Chorus", lines: ["We are still kids, but we're [G]so in love, fighting [Em]against all odds","I know we'll [C]be alright this [G]ti-[D]ime","Darling just [G]hold my hand, be my girl, I'll [Em]be your man","I see my [C]future in your [D]eyes"] },
+    { name: "Chorus", lines: ["Baby, [Em]I'm [C]dancing in the [G]dark, with [D]you between my [Em]arms","[C]Barefoot on the [G]grass, [D]listening to our favourite [Em]song","When I [C]saw you in that [G]dress, looking so [D]beautiful","I [Em]don't deserve [C]this, darling [G]you look [D]perfect to[G]night"] },
+    { name: "Interlude", lines: ["| ([G]) | [G] | [Em] | % |","| [C] | % | [D] | % |"] },
+    { name: "Chorus", lines: ["Baby, [Em]I'm [C]dancing in the [G]dark, with [D]you between my [Em]arms","[C]Barefoot on the [G]grass, [D]listening to our favourite [Em]song","I have [C]faith in what I [G]see, now I [D]know I have met an [Em]angel","In [C]person, and [G]she looks [D]perfect"] },
+    { name: "Outro", lines: ["I [G/B]don't deserve [C]this, you look [Dsus4]perfect [D]to[G]night","| ([G]) [D/F#] [Em] [D] | [C] [D] | [G]"] },
+  ] },
   { id: 'tu-hi-meri-shab-hai', title: 'තු හී මේරි ශබ් හේ', romanized: 'Tu Hi Meri Shab Hai', artist: 'KK', category: 'Hindi', key: 'Am', color: 'blue', sections: [
     { name: 'Intro · 2×', lines: ["[Am] / [Em] / [F] / [Am]"] },
     { name: 'Chorus', lines: ["[Am]තුහි මේරි ශබ් හේ - [G]සුබා හේ","[F]තුහි දින් හේ මේරා [Am]","[Am]තුහි මේරා රබ් හේ - [G]ජහාන් හේ","[F]තුහි මේරි දුනියා [Am]","[Am]තු වක්ත් මේරේ ලියේ [G]","[F]මෛ හූන් තේරා ලම්හා [Am]","[Am]කෛසේ රහේගා භලා [G]","[F]හෝකේ තු මුඣ්සේ ජුදා [Am]","[Am]හෝ [G]ඕ [F]ඕ [Am]ඕ //"] },
