@@ -1,11 +1,66 @@
 import { additionalSongs } from './additionalSongs';
 
 export type Song = {
-  id: string; title: string; romanized: string; artist: string; category: 'Baila' | 'Nonstop' | 'Slow' | 'Acoustic';
-  key: string; beat?: string; capo?: number; bpm?: number; duration?: string; color: string;
+  id: string; title: string; romanized: string; artist: string; category: 'Baila' | 'Nonstop' | 'Slow' | 'Acoustic' | 'English';
+  language?: 'en'; key: string; beat?: string; capo?: number; bpm?: number; duration?: string; color: string;
   sections: { name: string; lines: string[] }[];
 };
 export const songs: Song[] = [
+  { id: 'down-under', title: 'Down Under', romanized: 'Down Under', artist: 'Men at Work', category: 'English', language: 'en', key: 'Bm', color: 'yellow', sections: [
+    { name: 'Intro · 2×', lines: ['[Bm] | [A] | [Bm] | [G] [A] |'] },
+    { name: 'Verse 1', lines: [
+      '[Bm]Travelling in a [A]fried-out [Bm]Kombi [G] [A]',
+      '[Bm]On a hippy [A]trail, head full of [Bm]zombie [G] [A]',
+      '[Bm]I met a strange [A]lady, [Bm]she made me [G]nervous [A]',
+      '[Bm]She took me in and [A]gave me [Bm]breakfast, [G]and she [A]said',
+    ] },
+    { name: 'Chorus', lines: [
+      '[D]Do you come from a [A]land down [Bm]under [G] [A]',
+      '[D]Where women [A]glow, and men [Bm]plunder? [G] [A]',
+      "[D]Can't you hear, can't you hear the [A]thunder? [Bm] [G] [A]",
+      '[D]You better run, you better [A]take [Bm]cover [G] [A]',
+    ] },
+    { name: 'Interlude · 2×', lines: ['[Bm] | [A] | [Bm] | [G] [A] |'] },
+    { name: 'Verse 2', lines: [
+      '[Bm]Buying bread from a [A]man in [Bm]Brussels, [G]he was [A]',
+      '[Bm]Six foot four and [A]full of [Bm]muscles [G] [A]',
+      '[Bm]I said: do you [A]speak-a my [Bm]language? [G] [A]',
+      '[Bm]He just smiled and [A]gave me a [Bm]Vegemite sandwich, [G]and he [A]said',
+    ] },
+    { name: 'Chorus', lines: [
+      '[D]I come from a [A]land down [Bm]under [G] [A]',
+      '[D]Where beer does [A]flow and men [Bm]chunder [G] [A]',
+      "[D]Can't you hear, can't you hear the [A]thunder? [Bm] [G] [A]",
+      '[D]You better run, you better [A]take [Bm]cover [G]yee-[A]ah',
+    ] },
+    { name: 'Instrumental', lines: ['[Bm] | [A] | [Bm] | [G] [A] |  (4×)', '[D] | [A] | [Bm] | [G] [A] |  (2×)'] },
+    { name: 'Verse 3', lines: [
+      '[Bm]Lying in a [A]den in [Bm]Bombay [G] [A]',
+      '[Bm]With a slack [A]jaw and not much to [Bm]say [G] [A]',
+      '[Bm]I said to the [A]man: are you trying to [Bm]tempt me? [G] [A]',
+      '[Bm]Because I come from the [A]land of [Bm]plenty, [G]and he [A]said',
+    ] },
+    { name: 'Chorus', lines: [
+      '[D]Do you come from a [A]land down [Bm]under [G]yee-[A]yah',
+      '[D]Where women [A]glow, and men [Bm]plunder? [G] [A]',
+      "[D]Can't you hear, can't you hear the [A]thunder? [Bm] [G]yee-[A]ah",
+      '[D]You better run, you better [A]take [Bm]cover [G]We [A]are',
+    ] },
+    { name: 'Outro', lines: [
+      '[D]Living in a [A]land down [Bm]under [G] [A]',
+      '[D]Where women [A]glow, and men [Bm]plunder? [G] [A]',
+      "[D]Can't you hear, can't you hear the [A]thunder? [Bm] [G] [A]",
+      '[D]You better run, you better [A]take [Bm]cover [G] [A]',
+      '[D]Living in a [A]land down [Bm]under [G] [A]',
+      '[D]Where women [A]glow, and men [Bm]plunder [G] [A]',
+      "[D]Can't you hear, can't you hear the [A]thunder? [Bm] [G]Ooh [A]yeah",
+      '[D]You better run, you better [A]take [Bm]cover [G]We [A]are',
+      '[D]Living in a [A]land down [Bm]under [G] [A]',
+      '[D]Where women [A]glow, and men [Bm]plunder? [G] [A]',
+      "[D]Can't you hear, can't you hear the [A]thunder? [Bm] [G] [A]",
+      '[D]You better run, you better [A]take [Bm]cover [G] [A] ..fade',
+    ] },
+  ] },
   { id: 'suraliyaka-wage-nonstop', title: 'සුරලියක වගේ නොනවතින ගීත', romanized: 'Suraliyaka Wage Nonstop', artist: 'Nonstop medley', category: 'Nonstop', key: 'A', color: 'yellow', sections: [
     { name: 'Song 1 · Intro · A', lines: ['[A] | - | - | - |', '- | - | [E] | - |', '[Bm] | - | [E] | - |', '- | [E7] | [A] | - |'] },
     { name: 'Song 1 · Chorus', lines: ['[A]සුරලියක වගේ රුවිනා', 'මුදු ගතිගුණ හරි අගනා [E]', '[D]පොඩි කාලේ සිටන් මම ආවේ සොයන් [A]', '[E]ලස්සන රන් එතනා [A]', '[D]පොඩි කාලේ සිටන් මම ආවේ සොයන් [A]', '[E]ලස්සන රන් එතනා [A]'] },

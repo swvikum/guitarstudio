@@ -46,3 +46,5 @@
   .is-focused .sheet-inner{padding-top:max(12px,env(safe-area-inset-top))}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+
+.chord-line[lang="en"] .lyric { font-family: 'DM Sans', Arial, sans-serif; }
