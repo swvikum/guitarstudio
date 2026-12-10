@@ -1,4 +1,7 @@
 import type { Song } from './songs';
+import { decemberSongsA } from './decemberSongsA';
+import { decemberSongsB } from './decemberSongsB';
+import { decemberSongsC } from './decemberSongsC';
 
 const section = (name: string, lines: string[]) => ({ name, lines });
 // Beat references are recorded in docs/song-beats.md. Missing entries are unverified.
@@ -152,4 +155,7 @@ export const additionalSongs: Song[] = [
     section('Verse 2', ['[G]කල්‍යාණි [Bm]නමට අන [G]පෙම්', '[G]දිවි බඳුන [Bm]පුදකරන්නම් [G]', '[C]ඉපදුණු බවෙක [Abaug]කිසියම් [Am]', '[D]මුළු සසරදිම [D7]ඔබෙයි මම් [G]', '[G]අවසාන [Bm]මොහොත [G]වේවා', '[G]ඔබ ළඟදී [Bm]ළඟා [G]වේවා', '[C]ගිනි නැතිව මා [Abaug]දැවේවා [Am]', '[D]සිහිවටන එහි [D7]මැවේවා [G]']),
     section('Chorus · repeat', ['[G]සිහින දෙව් දුවේ [Em]ඔබට තුන් ලොවේ', '[C]එකම [G]නමයි මා [D]දන්නේ [D7]ඒ නම [G]ආදරේ', '[G] | - |', '[G]සඳෙහි ලප තියේ [Em]මලෙහි කටු තියේ', '[C]උපමා [G]නෑ [D]සසඳන්නේ [D7]ඔබේ නම [G]ආදරේ']),
   ]),
+  ...decemberSongsA,
+  ...decemberSongsB,
+  ...decemberSongsC,
 ];

@@ -30,7 +30,7 @@ Confirm permission before adding third-party lyrics or arrangements. Some BPM an
 ## Player behaviour
 
 - Auto-scroll uses pixels per second, not microphone or beat detection. Touching, wheeling, or manually scrolling with keyboard controls pauses it. Switching songs, hiding the browser tab, or closing the mobile player also pauses it.
-- The player requests a screen wake lock while starting/scrolling where supported; availability depends on browser, permissions, and a secure context.
+- **Keep display on** is a remembered player toggle that also works while scrolling is paused. The player releases its screen wake lock when it is hidden and requests it again when visible. Auto-scroll still requests a lock by default; availability depends on browser, device and HTTPS.
 - At the end of a song, scrolling stops. Move to the next song in a set explicitly; it does not advance during a performance without input.
 - Preferences, bookmarks, and the set list are stored in this browser's local storage. No account, backend, or cross-device sync is required. If writing storage fails, the app reports that changes last only for the session.
 - Offline installation and cached songs are not part of this first version.

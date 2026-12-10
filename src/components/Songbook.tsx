@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { songPath } from '@/lib/song-path.mjs';
+import { watchDisplayAwake, type DisplayAwakeState } from '@/lib/display-awake.mjs';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Bookmark, Check, ChevronDown, CircleHelp, Guitar, Heart, ListMusic, Maximize2, Minimize2, Minus, Moon, Music2, Pause, Play, Plus, RotateCcw, Search, Share2, Settings2, SlidersHorizontal, Sun, Trash2, X } from '@/components/icons';
 import { songs, type Song } from '@/data/songs';
 import { parseLine, transposeChord } from '@/lib/music.mjs';
@@ -49,6 +50,8 @@ export default function Songbook({ initialSongId }: { initialSongId?: string }) 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [focus, setFocus] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const [keepDisplayOn, setKeepDisplayOn] = useState(false);
+  const [wakeState, setWakeState] = useState<DisplayAwakeState>('idle');
   const [countdown, setCountdown] = useState(0);
   const [options, setOptions] = useState(false);
   const [help, setHelp] = useState(false);
@@ -75,14 +78,15 @@ export default function Songbook({ initialSongId }: { initialSongId?: string }) 
         clean[id] = { offset: Math.round(clamp(v.offset, -11, 11, 0)), speed: clamp(v.speed, 4, 70, defaults.speed), font: clamp(v.font, 12, 32, 19), chordsOnly: v.chordsOnly === true };
       }
       setPreferences(clean);
+      setKeepDisplayOn(raw.keepDisplayOn === true);
     } catch { /* Keep defaults when storage is unavailable or invalid. */ }
     setReady(true);
   }, []);
   useEffect(() => {
     if (!ready) return;
-    try { localStorage.setItem('lanka-chords-v1', JSON.stringify({ saved, setlist, preferences, dark })); }
+    try { localStorage.setItem('lanka-chords-v1', JSON.stringify({ saved, setlist, preferences, dark, keepDisplayOn })); }
     catch { setStorageError(true); }
-  }, [saved, setlist, preferences, dark, ready]);
+  }, [saved, setlist, preferences, dark, keepDisplayOn, ready]);
   useEffect(() => { document.documentElement.dataset.theme = dark ? 'dark' : 'light'; }, [dark]);
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(''), 2600); return () => clearTimeout(t); }, [toast]);
   useEffect(() => {
@@ -128,13 +132,28 @@ export default function Songbook({ initialSongId }: { initialSongId?: string }) 
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
   }, [playing, setting.speed]);
+  const wantsAwake = keepDisplayOn || playing || countdown > 0;
+  const playerOpen = mobileOpen || focus;
   useEffect(() => {
-    if (!playing && !countdown) return;
-    let lock: { release: () => Promise<void> } | undefined, cancelled = false;
-    const nav = navigator as Navigator & { wakeLock?: { request: (type: string) => Promise<{ release: () => Promise<void> }> } };
-    nav.wakeLock?.request('screen').then(value => { if (cancelled) void value.release().catch(() => {}); else lock = value; }).catch(() => {});
-    return () => { cancelled = true; void lock?.release().catch(() => {}); };
-  }, [playing, countdown]);
+    if (!wantsAwake) {
+      setWakeState('idle');
+      return;
+    }
+    const desktop = window.matchMedia('(min-width: 900px)');
+    return watchDisplayAwake({
+      request: navigator.wakeLock ? () => navigator.wakeLock.request('screen') : undefined,
+      isVisible: () => !document.hidden && (playerOpen || desktop.matches),
+      subscribe(sync) {
+        document.addEventListener('visibilitychange', sync);
+        desktop.addEventListener('change', sync);
+        return () => {
+          document.removeEventListener('visibilitychange', sync);
+          desktop.removeEventListener('change', sync);
+        };
+      },
+      onState: setWakeState,
+    });
+  }, [wantsAwake, playerOpen]);
   useEffect(() => {
     if (!mobileOpen && !focus && !help) return;
     const old = document.body.style.overflow;
@@ -247,7 +266,7 @@ export default function Songbook({ initialSongId }: { initialSongId?: string }) 
           {song.sections.map((section, i) => <section className={section.kind === 'tab' ? 'song-section guitar-tab' : 'song-section'} data-section={i} key={`${song.id}-${i}`}><h3><span>{section.name}</span><i/></h3><div className="section-lines">{section.lines.map((line, j) => <div key={j} className="chord-line" lang={song.language ?? 'si'}>{parseLine(line).map((part, k) => <span className="chord-fragment" key={k}>{part.chord && <span className="chord" lang="en">{displayChord(part.chord)}</span>}{(!setting.chordsOnly || section.kind === 'tab') && <span className="lyric">{part.text || '\u00a0'}</span>}</span>)}</div>)}</div></section>)}
           <div className="song-end"><Guitar size={22}/><span>A good place to start again.</span>{nextSong ? <button className="small-primary" onClick={() => openSong(nextSong)}>Next: {nextSong.romanized}<ArrowRight size={14}/></button> : <button className="text-button" onClick={() => { pause(); if (sheet.current) sheet.current.scrollTop = 0; }}>Back to the top <ArrowUp size={14}/></button>}</div></div>
         </div>
-        <div className="playback-bar"><div className="playback-main"><button className={`play-button ${playing || countdown ? 'running' : ''}`} onClick={togglePlay} aria-label={playing || countdown ? 'Pause auto-scroll' : 'Start auto-scroll with three-second countdown'}>{countdown ? <span>{countdown}</span> : playing ? <Pause size={19} fill="currentColor"/> : <Play size={19} fill="currentColor"/>}<span>{countdown ? 'Get ready…' : playing ? 'Pause scroll' : 'Auto-scroll'}</span></button><div className="speed-control"><label htmlFor="scroll-speed">Scroll speed <strong>{setting.speed} <span>px/s</span></strong></label><input id="scroll-speed" type="range" min="4" max="70" step="1" value={setting.speed} onChange={e => changeSetting({ speed: Number(e.target.value) })}/></div><button className="icon-button restart-scroll" title="Back to top" aria-label="Stop scrolling and return to top" onClick={() => { pause(); if (sheet.current) sheet.current.scrollTop = 0; }}><RotateCcw size={17}/></button></div><div className="playback-foot"><span><span className={`status-dot ${playing ? 'playing' : ''}`}/>{playing ? 'Hands free. Find your rhythm.' : countdown ? 'Starting in a moment. Get comfortable.' : 'Tap play. Keep your hands on the guitar.'}</span>{nextSong ? <button onClick={() => openSong(nextSong)}>Next in set <ArrowRight size={12}/></button> : <span className="space-hint"><kbd>space</kbd> to play / pause</span>}</div></div>
+        <div className="playback-bar"><div className="playback-main"><button className={`play-button ${playing || countdown ? 'running' : ''}`} onClick={togglePlay} aria-label={playing || countdown ? 'Pause auto-scroll' : 'Start auto-scroll with three-second countdown'}>{countdown ? <span>{countdown}</span> : playing ? <Pause size={19} fill="currentColor"/> : <Play size={19} fill="currentColor"/>}<span>{countdown ? 'Get ready…' : playing ? 'Pause scroll' : 'Auto-scroll'}</span></button><div className="speed-control"><label htmlFor="scroll-speed">Scroll speed <strong>{setting.speed} <span>px/s</span></strong></label><input id="scroll-speed" type="range" min="4" max="70" step="1" value={setting.speed} onChange={e => changeSetting({ speed: Number(e.target.value) })}/></div><button className="icon-button restart-scroll" title="Back to top" aria-label="Stop scrolling and return to top" onClick={() => { pause(); if (sheet.current) sheet.current.scrollTop = 0; }}><RotateCcw size={17}/></button></div><div className="display-awake-row"><button className="display-awake-button" type="button" aria-pressed={keepDisplayOn} onClick={() => setKeepDisplayOn(on => !on)}><Sun size={15}/> Keep display on</button>{keepDisplayOn && <span role="status">{wakeState === 'active' ? 'On' : wakeState === 'pending' ? 'Turning on…' : wakeState === 'unavailable' ? 'Unavailable on this device right now' : 'Paused'}</span>}</div><div className="playback-foot"><span><span className={`status-dot ${playing ? 'playing' : ''}`}/>{playing ? 'Hands free. Find your rhythm.' : countdown ? 'Starting in a moment. Get comfortable.' : 'Tap play. Keep your hands on the guitar.'}</span>{nextSong ? <button onClick={() => openSong(nextSong)}>Next in set <ArrowRight size={12}/></button> : <span className="space-hint"><kbd>space</kbd> to play / pause</span>}</div></div>
       </section>
     </main>
     {toast && <div className="toast" role="status"><Check size={16}/>{toast}</div>}
