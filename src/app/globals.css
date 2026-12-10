@@ -51,3 +51,9 @@
 
 .guitar-tab .section-lines { overflow-x: auto; }
 .guitar-tab .lyric { font-family: monospace !important; white-space: pre; }
+
+/* Keep the performance toggle visible without opening reading settings. */
+.display-awake-row{display:flex;align-items:center;gap:8px;min-width:0;font-size:.75rem;color:var(--muted);margin-top:3px}
+.display-awake-button{display:inline-flex;align-items:center;gap:6px;text-align:left;min-height:44px;padding:0 8px;border:1px solid transparent;border-radius:6px;font-weight:650}
+.display-awake-button[aria-pressed=true]{border-color:var(--line);color:var(--ink)}
+.display-awake-row [role=status]{overflow-wrap:anywhere}
