@@ -39,3 +39,8 @@ Beat values are time signatures reported by chord-sheet sources, not BPM. A sour
 | Perfect, Ed Sheeran, G shapes with capo 1 | 12/8 | [Music to my Ears teaching chart](https://uploads.teachablecdn.com/attachments/Gz1lnPwzS96evSPBFZqo_Perfect.pdf) identifies 12/8 and capo 1; 6/8 patterns can be used for practice. |
 
 | Give Me Some Sunshine, user-supplied C arrangement | Unverified | [Acousterr](https://www.acousterr.com/tab/give-me-some-sunshine-chords-leads-3-idiots) provides a separate C chord arrangement; its meter could not be confirmed for the supplied sheet. |
+
+| Mary’s Boy Child, G arrangement | Unverified | Owner-supplied Guitaran image, December 2026. The chart key describes its chord shapes, not the Belafonte recording. |
+| Mary, Did You Know?, Am arrangement | Unverified | Owner-supplied SJC Music Academy image, December 2026. No matching arrangement time signature confirmed. |
+| No Woman, No Cry, G practice excerpt | Unverified | Owner-supplied Guitaran image, December 2026. Chord-only excerpt; not a full recording transcription. |
+| Love Will Keep Us Alive, G practice excerpt | Unverified | Owner-supplied Guitaran image, December 2026. Chord-only excerpt; not a full recording transcription. |
