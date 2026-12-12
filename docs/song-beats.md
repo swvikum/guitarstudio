@@ -44,3 +44,5 @@ Beat values are time signatures reported by chord-sheet sources, not BPM. A sour
 | Mary, Did You Know?, Am arrangement | Unverified | Owner-supplied SJC Music Academy image, December 2026. No matching arrangement time signature confirmed. |
 | No Woman, No Cry, G practice excerpt | Unverified | Owner-supplied Guitaran image, December 2026. Chord-only excerpt; not a full recording transcription. |
 | Love Will Keep Us Alive, G practice excerpt | Unverified | Owner-supplied Guitaran image, December 2026. Chord-only excerpt; not a full recording transcription. |
+
+| Mal Pita Mal, Am | 4/4 | User-supplied text chart; matching meter and Am arrangement: [ChordsLankaLK](https://chordslankalk.com/song_view.php?song_id=14). [Artist release](https://www.youtube.com/watch?v=DONKo8N6HZE) credits Amal Perera (performer), Kasun Kalhara (composer), and Chaminda Rathnasooriya (lyricist). The chorus-first order and written repeats are scrolling aids, not a transcription of the recording's section order. Slow is a browsing label for this arrangement. No BPM or capo inferred. |

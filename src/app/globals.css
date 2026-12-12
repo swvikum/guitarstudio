@@ -57,3 +57,6 @@
 .display-awake-button{display:inline-flex;align-items:center;gap:6px;text-align:left;min-height:44px;padding:0 8px;border:1px solid transparent;border-radius:6px;font-weight:650}
 .display-awake-button[aria-pressed=true]{border-color:var(--line);color:var(--ink)}
 .display-awake-row [role=status]{overflow-wrap:anywhere}
+
+.song-title-row{flex-wrap:wrap}
+.song-label>.song-categories{white-space:normal;line-height:1.4}

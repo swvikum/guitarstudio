@@ -22,7 +22,7 @@ const bappage = [
 ];
 
 export const decemberSongsB: Song[] = [
-  { id: 'master-sir-bns', title: 'මාස්ටර් සර්', romanized: 'Master Sir (Panam Aten) · BnS version', artist: 'Bathiya & Santhush', category: 'Slow', key: 'G', beat: '4/4', color: 'lavender', sections: [
+  { id: 'master-sir-bns', title: 'මාස්ටර් සර්', romanized: 'Master Sir (Panam Aten) · BnS version', artist: 'Bathiya & Santhush', categories: ['Slow'], key: 'G', beat: '4/4', color: 'lavender', sections: [
     part('Chorus', master), part('Intro', ['| [G] | [C] | [Em] | [C] |', '| [G] | [C] | [Em] | [D] |']), repeat(master),
     part('Verse 1', [
       '[G]පනම් අටෙන් මට [C]වැඩි කර [Em]දුන්නා', 'හැකි [G]වුණත් බත් [C]මිටක්, දරුවට [D]කවන්න [Dsus4/D]',
@@ -33,7 +33,7 @@ export const decemberSongsB: Song[] = [
       '[Am]මාස්ටර් සර්, මගේ [C]හිමි තැන මට [D]දෙන්න', '[Am]අනේ සර්, [C5]කරුණාවෙන් [G]සලකන්න',
     ]), repeat(master), part('Ending', ['[D]එදා දවස [C]උදා [Bm]වේවිදෝ [C]ඕ [Bm]ඕ [Am]ඕ… [G]']),
   ] },
-  { id: 'unmadini-hanguna', title: 'උන්මාදිනී හැඟුණා', romanized: 'Unmadini Hanguna', artist: 'Bathiya & Santhush', category: 'Slow', key: 'D', beat: '4/4', color: 'blue', sections: [
+  { id: 'unmadini-hanguna', title: 'උන්මාදිනී හැඟුණා', romanized: 'Unmadini Hanguna', artist: 'Bathiya & Santhush', categories: ['Slow'], key: 'D', beat: '4/4', color: 'blue', sections: [
     part('Chorus', unmadini), part('Intro', ['| [D] | [Dsus2] | [D] | [Dsus2] |']), repeat(unmadini),
     part('Verse 1', [
       '[D]මල් මී සුගන්දේ [Em]නැළවී වෙළී', '[F#m]මල් වැල් [F#m7]ගොතන්නී [Bm]වෘන්ද වනේ',
@@ -46,7 +46,7 @@ export const decemberSongsB: Song[] = [
       '[G]රණ්මිණි මෙවුල්දම් [D]බඳිනා වෙලේ', '[Em]කෝ කොයිද රාධා [A]උන්මාදිනී',
     ]), repeat(unmadini),
   ] },
-  { id: 'bappage-akkage-duwa', title: 'බාප්පාගේ අක්කගේ දුව', romanized: 'Bappage Akkage Duwa · Ape Punchi Badapu', artist: 'Sachintha Pulasthi & Civil Voice', category: 'Acoustic', key: 'D', beat: '4/4', color: 'green', sections: [
+  { id: 'bappage-akkage-duwa', title: 'බාප්පාගේ අක්කගේ දුව', romanized: 'Bappage Akkage Duwa · Ape Punchi Badapu', artist: 'Sachintha Pulasthi & Civil Voice', categories: ['Acoustic'], key: 'D', beat: '4/4', color: 'green', sections: [
     part('Chorus', bappage),
     part('Intro', ['| [Dsus4] | [D] | [Dsus4] | [D] |', '[A7]අපේ පුංචි බැඳපු [G]බාප්පාගේ [A]අක්කගේ දුව', '| [Dsus4] | [D] | [Dsus4] | [D] |', '| [A7] | - | [G] | [A] |', '| [Dsus4] | [D] | [Dsus4] | [D] |']),
     repeat(bappage),
