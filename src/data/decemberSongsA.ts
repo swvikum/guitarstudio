@@ -30,7 +30,7 @@ const lo = [
 ];
 
 export const decemberSongsA: Song[] = [
-  { id: 'kimada-sumihiriye', title: 'කිමද සුමිහිරියේ මේ අරුමේ', romanized: 'Kimada Sumihiriye Me Arume', artist: 'C.T. Fernando', category: 'Acoustic', key: 'A', beat: '4/4', color: 'green', sections: [
+  { id: 'kimada-sumihiriye', title: 'කිමද සුමිහිරියේ මේ අරුමේ', romanized: 'Kimada Sumihiriye Me Arume', artist: 'C.T. Fernando', categories: ['Acoustic'], key: 'A', beat: '4/4', color: 'green', sections: [
     part('Chorus', kimada),
     part('Intro', ['| [A] | - | - | - |', '| - | - | - | - |', '| [D] | - | - | - |', '| [E] | - | - | - |']),
     repeat(kimada),
@@ -43,7 +43,7 @@ export const decemberSongsA: Song[] = [
       'අගේ කරන්නද කියන්න [E7]සුරත[A]ලියේ',
     ]), repeat(kimada),
   ] },
-  { id: 'mee-amba-wanaye', title: 'මී අඹ වනයේ', romanized: 'Mee Amba Wanaye', artist: 'C.T. Fernando', category: 'Acoustic', key: 'A', beat: '3/4', color: 'yellow', sections: [
+  { id: 'mee-amba-wanaye', title: 'මී අඹ වනයේ', romanized: 'Mee Amba Wanaye', artist: 'C.T. Fernando', categories: ['Acoustic'], key: 'A', beat: '3/4', color: 'yellow', sections: [
     part('Chorus', mee), part('Intro', meeIntro), repeat(mee),
     part('Verse 1', [
       '[A]සිහිනෙන් සිහිනෙට ඔබ එනවා', 'මොනවද හෙමිහිට මුමුණ[E]නවා',
@@ -54,7 +54,7 @@ export const decemberSongsA: Song[] = [
       'ළඟදීම මනමාලිය කරලා', 'ගෙනයන්නෙමි ඔබ [E7]මගෙයි [F]කියලා',
     ]), repeat(mee),
   ] },
-  { id: 'sigiri-sukumaliye', title: 'සීගිරි සුකුමාලියේ', romanized: 'Sigiri Sukumaliye', artist: 'C.T. Fernando', category: 'Acoustic', key: 'A', beat: '4/4', color: 'lavender', sections: [
+  { id: 'sigiri-sukumaliye', title: 'සීගිරි සුකුමාලියේ', romanized: 'Sigiri Sukumaliye', artist: 'C.T. Fernando', categories: ['Acoustic'], key: 'A', beat: '4/4', color: 'lavender', sections: [
     part('Chorus', sigiri),
     part('Intro', ['| [A] | [D] | - | [A] |', '| - | - | [D] | - |', '| [A] | - | [D] | - |', '| [A] | - | [E] | - |', '| [A] |']),
     repeat(sigiri),
@@ -67,7 +67,7 @@ export const decemberSongsA: Song[] = [
       'ජනකවියක් ගොතලා, [A7]කවි පද [D]මාලා', '[Bm]කී විලසින් [E]මම ගයමි රන්වන් ගී', 'වත [A]සපුරාලා',
     ]), repeat(sigiri),
   ] },
-  { id: 'lo-ada-ninde', title: 'ලෝ අඩ නින්දේ', romanized: 'Lo Ada Ninde Me Rae Yame', artist: 'C.T. Fernando', category: 'Slow', key: 'G', beat: '4/4', color: 'blue', sections: [
+  { id: 'lo-ada-ninde', title: 'ලෝ අඩ නින්දේ', romanized: 'Lo Ada Ninde Me Rae Yame', artist: 'C.T. Fernando', categories: ['Slow'], key: 'G', beat: '4/4', color: 'blue', sections: [
     part('Chorus', lo),
     part('Verse 1', [
       '[G]කිරල ගසේ ගෙඩි දිය මත වැටිලා', 'පහළට බැස යයි දිය [D]ඇල්ලේ',

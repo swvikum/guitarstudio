@@ -1,4 +1,4 @@
-import type { Song } from './songs';
+import type { Song, SongCategory } from './songs';
 import { decemberSongsA } from './decemberSongsA';
 import { decemberSongsB } from './decemberSongsB';
 import { decemberSongsC } from './decemberSongsC';
@@ -15,7 +15,7 @@ const beats: Record<string, string> = {
   'sanasuma': '4/4', 'hondama-de-thiyenne': '4/4', 'ra-ahase': '4/4',
   'sanasennam-ma-adhithya': '4/4',
 };
-const song = (id: string, title: string, romanized: string, artist: string, key: string, sections: Song['sections'], category: Song['category'] = 'Slow'): Song => ({ id, title, romanized, artist, key, beat: beats[id], category, color: 'sage', sections });
+const song = (id: string, title: string, romanized: string, artist: string, key: string, sections: Song['sections'], category: SongCategory = 'Slow'): Song => ({ id, title, romanized, artist, key, beat: beats[id], categories: [category], color: 'sage', sections });
 const arranged = (intro: string[], chorus: string[], verses: string[][], interlude = intro): Song['sections'] => [
   ...(intro.length ? [section('Intro', intro)] : []), section('Chorus', chorus),
   ...verses.flatMap((verse, i) => [...(interlude.length ? [section(i ? 'Interlude · repeat' : 'Interlude', interlude)] : []), section(`Verse ${i + 1}`, verse), section('Chorus · repeat', chorus)]),

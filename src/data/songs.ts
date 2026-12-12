@@ -1,13 +1,17 @@
 import { additionalSongs } from './additionalSongs';
 import { christmasAndOtherSongs } from './christmasAndOtherSongs';
+import { malPitaMal } from './malPitaMal';
+
+export const songCategories = ['Baila', 'Nonstop', 'Slow', 'Acoustic', 'English', 'Hindi', 'Christmas Carols', 'Hymns', 'Others'] as const;
+export type SongCategory = (typeof songCategories)[number];
 
 export type Song = {
-  id: string; title: string; romanized: string; artist: string; category: 'Baila' | 'Nonstop' | 'Slow' | 'Acoustic' | 'English' | 'Hindi' | 'Christmas Carols' | 'Others';
+  id: string; title: string; romanized: string; artist: string; categories: readonly [SongCategory, ...SongCategory[]];
   language?: 'en'; key: string; beat?: string; capo?: number; bpm?: number; duration?: string; color: string;
   sections: { name: string; lines: string[]; kind?: 'tab' }[];
 };
 export const songs: Song[] = [
-  { id: 'give-me-some-sunshine', title: 'Give Me Some Sunshine', romanized: 'Give Me Some Sunshine', artist: 'Suraj Jagan & Sharman Joshi', category: 'Hindi', language: 'en', key: 'C', color: 'yellow', sections: [
+  { id: 'give-me-some-sunshine', title: 'Give Me Some Sunshine', romanized: 'Give Me Some Sunshine', artist: 'Suraj Jagan & Sharman Joshi', categories: ['Hindi', 'English'], language: 'en', key: 'C', color: 'yellow', sections: [
     {"name":"Intro · no chords","lines":["N.C. Sari umra hum mar-mar ke jee liye… Ek pal to ab hume jeene do… jeene do…","[C] [F] [C] [F] [C] [F] [C] [G]","[C] [F] [C] [F] [C] [F] [C] [G]"]},
     {"name":"Pre-Chorus","lines":["[C]Sari umra [G]hum, [C]mar-mar ke [G]jee liye","Ek [C]pal to ab [G]humein [F]jeene do, [G]jeene do…","[C]Sari umra [G]hum, [C]mar-mar ke [G]jee liye","Ek [C]pal to ab [G]humein [F]jeene do, [G]jeene do…","[C]Na na na-[G]na… [C]na-na na na [G]na-na","[C]Na na na-[G]na… na [F]na na na na [G]na-naaa.."]},
     {"name":"Chorus","lines":["[C]Give me some [G]sunshine","[C]Give me some [G]rain","[C]Give me [G]another chance","I wanna [F]grow up once a[G]gain…","[C]Give me some [G]sunshine","[C]Give me some [G]rain","[C]Give me [G]another chance","I wanna [F]grow up once a[G]gain… [C]"]},
@@ -19,7 +23,7 @@ export const songs: Song[] = [
     {"name":"Post-Chorus","lines":["[C]Na na na-[G]na… [C]na-na na na [G]na-na","[C]Na na na-[G]na… na [F]na na na na [G]na-naaa..","[C]Na na na-[G]na… [C]na-na na na [G]na-na","[C]Na na na-[G]na… na [F]na na na na [G]na-naaa.. [C]"]},
     {"name":"Outro","lines":["[C] [G] [C] [G]","[C] [G] [C] [G]","[C] [G] [C] [G]","[C] [G] [C] [G] [C]"]},
   ] },
-  { id: 'perfect-ed-sheeran', title: 'Perfect', romanized: 'Perfect', artist: 'Ed Sheeran', category: 'English', language: 'en', key: 'G', capo: 1, beat: '12/8', color: 'blue', sections: [
+  { id: 'perfect-ed-sheeran', title: 'Perfect', romanized: 'Perfect', artist: 'Ed Sheeran', categories: ['English'], language: 'en', key: 'G', capo: 1, beat: '12/8', color: 'blue', sections: [
     { name: "Intro", lines: ["[G]"] },
     { name: "Verse 1", lines: ["I found a [G]love for [Em]me","Darling, just [C]dive right in, and follow my [D]lead","Well, I found a [G]girl beautiful and [Em]sweet","I never [C]knew you were the someone waiting for [D]me"] },
     { name: "Pre-Chorus", lines: ["Cause we were just kids when we fell in [G]love","Not knowing what it [Em]was, I will not [C]give you up this [G]ti-[D]ime","Darling just [G]kiss me slow, your heart is [Em]all I own","And in your [C]eyes you're holding [D]mine"] },
@@ -32,7 +36,7 @@ export const songs: Song[] = [
     { name: "Chorus", lines: ["Baby, [Em]I'm [C]dancing in the [G]dark, with [D]you between my [Em]arms","[C]Barefoot on the [G]grass, [D]listening to our favourite [Em]song","I have [C]faith in what I [G]see, now I [D]know I have met an [Em]angel","In [C]person, and [G]she looks [D]perfect"] },
     { name: "Outro", lines: ["I [G/B]don't deserve [C]this, you look [Dsus4]perfect [D]to[G]night","| ([G]) [D/F#] [Em] [D] | [C] [D] | [G]"] },
   ] },
-  { id: 'tu-hi-meri-shab-hai', title: 'තු හී මේරි ශබ් හේ', romanized: 'Tu Hi Meri Shab Hai', artist: 'KK', category: 'Hindi', key: 'Am', color: 'blue', sections: [
+  { id: 'tu-hi-meri-shab-hai', title: 'තු හී මේරි ශබ් හේ', romanized: 'Tu Hi Meri Shab Hai', artist: 'KK', categories: ['Hindi'], key: 'Am', color: 'blue', sections: [
     { name: 'Intro · 2×', lines: ["[Am] / [Em] / [F] / [Am]"] },
     { name: 'Chorus', lines: ["[Am]තුහි මේරි ශබ් හේ - [G]සුබා හේ","[F]තුහි දින් හේ මේරා [Am]","[Am]තුහි මේරා රබ් හේ - [G]ජහාන් හේ","[F]තුහි මේරි දුනියා [Am]","[Am]තු වක්ත් මේරේ ලියේ [G]","[F]මෛ හූන් තේරා ලම්හා [Am]","[Am]කෛසේ රහේගා භලා [G]","[F]හෝකේ තු මුඣ්සේ ජුදා [Am]","[Am]හෝ [G]ඕ [F]ඕ [Am]ඕ //"] },
     { name: 'Verse 1', lines: ["[Am]ආඛේන් තේරි ශබ්නමී [Em]","[G]චෙහෙරා තේරා ආයිනා [Am]","[Am]තූ හේයි උදාසී භරී [Em]","[G]කෝයි හසී දාස්තා [Am]","හෝ... ආඛේන් තේරි ශබ්නමී","[Am]දිල් මේ හේ ක්‍යා [D]","[Am]කුච් තෝ බතා [D]","[Am]කියුන් හේ භලා [G]","[Em]කුද් සේ ඛෆා [Am]","[Am]හෝ [G]ඕ [F]ඕ [Am]ඕ //"] },
@@ -40,7 +44,7 @@ export const songs: Song[] = [
     { name: 'Verse 2', lines: ["[Am]ආඛෝන්සේ පඪ්කේ තුඣේ [Em]","[G]දිල් පේ මෛනේ ලිඛා [Am]","[Am]තු බන්ගයා හේ මේරේ [Em]","[G]ජීනේ කී ඒක් වජා [Am]","හෝ... ආඛෝන්සේ පඪ්කේ තුඣේ","[Am]තේරී හසී [D]","[Am]තේරී අදා [D]","[Am]ආරෝන්සේ හේ [G]","[Em]බිල්කුල් ජුදා [Am]","[Am]හෝ [G]ඕ [F]ඕ [Am]ඕ //"] },
     { name: 'Chorus', lines: ["[Am]තුහි මේරි ශබ් හේ - [G]සුබා හේ","[F]තුහි දින් හේ මේරා [Am]","[Am]තුහි මේරා රබ් හේ - [G]ජහාන් හේ","[F]තුහි මේරි දුනියා [Am]","[Am]තු වක්ත් මේරේ ලියේ [G]","[F]මෛ හූන් තේරා ලම්හා [Am]","[Am]කෛසේ රහේගා භලා [G]","[F]හෝකේ තු මුඣ්සේ ජුදා [Am]","[Am]හෝ [G]ඕ [F]ඕ [Am]ඕ //"] },
   ] },
-  { id: 'down-under', title: 'Down Under', romanized: 'Down Under', artist: 'Men at Work', category: 'English', language: 'en', key: 'Bm', color: 'yellow', sections: [
+  { id: 'down-under', title: 'Down Under', romanized: 'Down Under', artist: 'Men at Work', categories: ['English'], language: 'en', key: 'Bm', color: 'yellow', sections: [
     { name: 'Intro · 2×', lines: ['[Bm] | [A] | [Bm] | [G] [A] |'] },
     { name: 'Verse 1', lines: [
       '[Bm]Travelling in a [A]fried-out [Bm]Kombi [G] [A]',
@@ -95,7 +99,7 @@ export const songs: Song[] = [
       '[D]You better run, you better [A]take [Bm]cover [G] [A] ..fade',
     ] },
   ] },
-  { id: 'suraliyaka-wage-nonstop', title: 'සුරලියක වගේ නොනවතින ගීත', romanized: 'Suraliyaka Wage Nonstop', artist: 'Nonstop medley', category: 'Nonstop', key: 'A', color: 'yellow', sections: [
+  { id: 'suraliyaka-wage-nonstop', title: 'සුරලියක වගේ නොනවතින ගීත', romanized: 'Suraliyaka Wage Nonstop', artist: 'Nonstop medley', categories: ['Nonstop'], key: 'A', color: 'yellow', sections: [
     { name: 'Song 1 · Intro · A', lines: ['[A] | - | - | - |', '- | - | [E] | - |', '[Bm] | - | [E] | - |', '- | [E7] | [A] | - |'] },
     { name: 'Song 1 · Chorus', lines: ['[A]සුරලියක වගේ රුවිනා', 'මුදු ගතිගුණ හරි අගනා [E]', '[D]පොඩි කාලේ සිටන් මම ආවේ සොයන් [A]', '[E]ලස්සන රන් එතනා [A]', '[D]පොඩි කාලේ සිටන් මම ආවේ සොයන් [A]', '[E]ලස්සන රන් එතනා [A]'] },
     { name: 'Song 1 · Music', lines: ['[A] | - | - | - |', '- | - | [E] | - |', '[Bm] | - | [E] | - |', '- | [E7] | [A] | - |'] },
@@ -123,7 +127,7 @@ export const songs: Song[] = [
     { name: 'Song 5 · Verse', lines: ['මම උත්සවයකට ගියා සින්දු කියන්න [G] [D]', '[A]මට ආපසු යන්න ලැබුණා ජාමේ දොළහට [D]', 'මම බැහැලා පහළට බැලුවා කනත්ත දෙසට [G] [D]', '[A]මගේ ගිටාර් එක අතට අරගෙන යන්ට යනකොට [D]', 'ශබ්දයක් ඇහිලා මං ආපසු බලනකොට [G] [D]', '[A]කළු බල්ලෙක් ඇඟට පැන්නේ බුරාගෙන මට [D]', 'මම හැරිලා පස්සට ආපහු දුවන එකලට [G] [D]', '[A]කළු මිනිහෙක් හිටියනේ පාරේ හරට [D]'] },
     { name: 'Song 5 · Chorus · twice', lines: ['[D]මම බොහොම බය වුණා මගේ පණ එපා වුණා [A]', '[G]රෑ දොළහට [D]හොල්මනකට [A]මාව අහු වුණා [D]', '[D]මම බොහොම බය වුණා මගේ පණ එපා වුණා [A]', '[G]රෑ දොළහට [D]හොල්මනකට [A]මාව අහු වුණා [D]'] },
   ] },
-  { id: 'gala-helena-tharuda-nonstop', title: 'ගලා හැලෙන නොනවතින ගීත', romanized: 'Gala Helena Tharuda Nonstop', artist: 'Nonstop medley', category: 'Nonstop', key: 'Bm', color: 'blue', sections: [
+  { id: 'gala-helena-tharuda-nonstop', title: 'ගලා හැලෙන නොනවතින ගීත', romanized: 'Gala Helena Tharuda Nonstop', artist: 'Nonstop medley', categories: ['Nonstop'], key: 'Bm', color: 'blue', sections: [
     { name: 'Song 1 · Intro', lines: ['[Bm] | - | [G] | - | [A] | - |'] },
     { name: 'Song 1 · Verse 1', lines: ['[Bm]උණුසුම් වූ මේ කුරිරු ලොවේ', '[G]ඇයිද මා මෙසේ තනි කෙරුවේ [A]', '[Bm]මා ළය උණු වී හඬ වැටෙන විට', '[G]ඔබ වෙනතක් දැන් බලා හිඳීවිදෝ [A]', '[Bm]දිවිය පුරා මම ඔබ රකිමි', '[G]මනුදම් ගුණදම් කියා දෙමි [A]', '[G]ඔබ මගෙමයි මා ඔබෙමයි', '[G]සසර පුරා අප සිටින පුරා [A]'] },
     { name: 'Song 1 · Chorus · twice', lines: ['[Bm]ගලා හැලෙන දිය නදිය ඔබයි', '[G]දොර ගලා යන සෙනෙහෙ ඔබයි [A]', '[Bm]හිමිදිරි උදයේ සුවය ඔබයි', '[G]මගේ දිවිය හිමිකාරී ඔබයි [A] [Bm]', '[Bm]ගලා හැලෙන දිය නදිය ඔබයි', '[G]දොර ගලා යන සෙනෙහෙ ඔබයි [A]', '[Bm]හිමිදිරි උදයේ සුවය ඔබයි', '[G]මගේ දිවිය හිමිකාරී ඔබයි [A] [Bm]'] },
@@ -144,7 +148,7 @@ export const songs: Song[] = [
     { name: 'Song 4 · Interlude', lines: ['[Bm] | - | [G] | - | [Em] | - | [A] | - |', '[Bm] | - | [G] | - | [Em] | - | [A] | - |', '[Bm] | - | [G] | - | [Em] | [F#m] | [G] | - | [Bm] |'] },
     { name: 'Song 4 · Chorus · twice', lines: ['[Bm]අහංකාර නගරේ', '[G]පුරඟනක්ද ඔබ ළඳුනේ', '[Em]තරමට ඉඟත් බොහොම පොඩි', '[D]ළැමත් බොම ඇති [A]දෑගස් තියෙන ළඳුනේ [Bm]', '[Bm]කවුරුද නෝක්කාඩු කීවේ', '[G]කවුරුද නෝක්කාඩු කීවේ', '[Em]තරමට ඉඟත් බොහොම පොඩි', '[D]ළැමත් බොම ඇති [A]දෑගස් තියෙන ළඳුනේ [Bm]', '[Bm]අහංකාර නගරේ', '[G]පුරඟනක්ද ඔබ ළඳුනේ', '[Em]තරමට ඉඟත් බොහොම පොඩි', '[D]ළැමත් බොම ඇති [A]දෑගස් තියෙන ළඳුනේ [Bm]', '[Bm]කවුරුද නෝක්කාඩු කීවේ', '[G]කවුරුද නෝක්කාඩු කීවේ', '[Em]තරමට ඉඟත් බොහොම පොඩි', '[D]ළැමත් බොම ඇති [A]දෑගස් තියෙන ළඳුනේ [Bm]'] },
   ] },
-  { id: 'renu-renu-bambara-nonstop', title: 'රේණු රේණු නොනවතින ගීත', romanized: 'Renu Renu Bambara Nonstop', artist: 'Nonstop medley · includes BnS version', category: 'Nonstop', key: 'A', color: 'lavender', sections: [
+  { id: 'renu-renu-bambara-nonstop', title: 'රේණු රේණු නොනවතින ගීත', romanized: 'Renu Renu Bambara Nonstop', artist: 'Nonstop medley · includes BnS version', categories: ['Nonstop'], key: 'A', color: 'lavender', sections: [
     { name: 'Song 1 · Intro', lines: ['- | [D] | [E] | [F#m] |', '[D] | [E] | [E7] | - |'] },
     { name: 'Song 1 · Verse 1', lines: ['[A]දවසක් දා හැන්දෑවක [C#m]', '[C#m] [Cm] [Bm]', '[Bm]පොතක් බලන්නට [E]සිතුණා [A]', '[A]හිතුවෙත් නෑ ඒ ජාමෙට [C#m]', '[C#m] [Cm] [Bm]', '[Bm]ඔබව මතක් වේවි [E]කියලා [A]', '[Esus4] [A]'] },
     { name: 'Song 1 · Chorus 1', lines: ['[E]ඈ මගේ ගතේ හැඟුමන් පෙළා [Eaug]', '[E]ඈ මගේ සිතේ සක්මන් කළා [A]', '[E]මා දිහා බලා සුසුමන් සලා [Eaug]', '[E]ආදරෙයි කියා නොකියා ගියා [A]', 'කියා පොතේ ලියැවී [Bm]තිබුණා [E] [A]'] },
@@ -168,7 +172,7 @@ export const songs: Song[] = [
     { name: 'Song 4 · Verse 2', lines: ['[D]අද උදෙත් හිනා වෙලා ගියා [E]', 'මට නොකී කතා කියා ගියා [E7] [F#m]', 'මා සිතුම් පැතුම් බිඳී ගියා [Bm]', '[E]ඒ උනත් [E7]හිත අරන් ගියා [A]'] },
     { name: 'Song 4 · Chorus', lines: ['[E]බඹර පහස ලබන මලක් දෝ [D] [E7] [A]', '[E]බඹර සුවය සොයන මලක් දෝ [D] [E7] [A]', '[E]කිමදෝ උදෑසනින් නොපිපී සිනා සුනේ', '[E]බඹර පහස ලබන මලක් දෝ [D] [E7] [A]', '[E]බඹර සුවය සොයන මලක් දෝ [D] [E7] [A]'] },
   ] },
-  { id: 'aadare-gayu-gee-nonstop', title: 'ආදරේ ගැයූ ගී නොනවතින ගීත', romanized: 'Aadare Gayu Gee Nonstop', artist: 'Nonstop medley', category: 'Nonstop', key: 'E', color: 'sage', sections: [
+  { id: 'aadare-gayu-gee-nonstop', title: 'ආදරේ ගැයූ ගී නොනවතින ගීත', romanized: 'Aadare Gayu Gee Nonstop', artist: 'Nonstop medley', categories: ['Nonstop'], key: 'E', color: 'sage', sections: [
     { name: 'Song 1 · ඔබ ඉන්නේ කොහෙද', lines: ['[A]ඔබ ඉන්නේ කොහෙද කියා [E]', '[B]මම සොයනවා ලෝකේ පුරා [E]', '[A]ඔබ දවසක ලැබෙන තුරා [E]', '[B]යනවා ආදරේ සොයා [E]', '[E]ලස්සන ලෝකයේ මට හිමි ආදරේ [A]', '[B]සොයමි ජීවිතේ පාළු මකා [E]', 'මල් මල් මාවතේ ආදරේ රන් ළඳේ [A]', '[E]ඔබ ලැබෙන තුරා [B]මා ඉන්නම් [E]'] },
     { name: 'Song 1 · Music', lines: ['[E] | - | - | [B] |'] },
     { name: 'Song 1 · Verse 1', lines: ['[E]සිත සැනසුම දෙන්න සදා', 'තනිකම නොදැනෙන්න කියා [B]', 'මහ බඹුමට මේවා ඇයා', 'හමුවෙනතුරු ඉන්නේ බලා [E]', '[A]ඔබ ඉන්නේ කොහෙද කියා [E]', '[B]මම සොයනවා ලෝකේ පුරා [E] [E7]', '[A]ඔබ දවසක ලැබෙන තුරා [E]', '[B]යනවා ආදරේ සොයා [E]'] },
@@ -185,7 +189,7 @@ export const songs: Song[] = [
     { name: 'Song 4 · අනන්තයට · D', lines: ['[Dsus4] | - | - | - |', '[D]සිහින මවන්නැති අහස [C]උසටම [G]තනියම [D]', '[D]ළංවෙන්න වෙන්න ඇයි [C]සමහර [G]දුර [D]', '[D]ඇහෙන දකින දේවල් [C]කොතරම් [G]තිබුණද [D]', '[D]හදට දැනෙන දේවල් ඇයි [C]එතරම් [G]බර [D]', '[D]හිරවෙලා නවතිලා [C]නැතිනම්', '[G]සීමාවක [D]', '[D]නිදහසේ ඉගිලිලා [C]යමු [G]එක රෑනක [D]', '[D]ඔහ් [C]හූ [G]හූ [D] [C] [D]', '[D]සැම දේම නිමවිය හැක [C]නිමේෂයක [G] [D]', '[D]එහෙම උනොත් මොනවා [C]හිතන්නද [G] [D]', '[D]සිහින විමන්වල කවුළු [C]පියන් හැරුණම [G] [D]', '[C]අනන්තයට [C]යනවාමයි [G]ඒ මොහොතෙම [D]'] },
     { name: 'Song 4 · Solo / repeat', lines: ['[D]හිරවෙලා නවතිලා [C]නැතිනම්', '[G]සීමාවක [D]', '[D]නිදහසේ ඉගිලිලා [C]යමු [G]එක රෑනක [D]', '[D]ඔහ් [C]හූ [G]හූ [D] [C] [D]'] },
   ] },
-  { id: 'you-should-feel-alright-nonstop', title: 'යූ ෂුඩ් ෆීල් ඕල්රයිට් නොනවතින ගීත', romanized: 'You Should Feel Alright Nonstop', artist: 'Nonstop medley', category: 'Nonstop', key: 'Em', color: 'rose', sections: [
+  { id: 'you-should-feel-alright-nonstop', title: 'යූ ෂුඩ් ෆීල් ඕල්රයිට් නොනවතින ගීත', romanized: 'You Should Feel Alright Nonstop', artist: 'Nonstop medley', categories: ['Nonstop', 'Baila'], key: 'Em', color: 'rose', sections: [
     { name: 'Intro', lines: ['[G] | - | [B] | - |', '[C] | - | [D] | - |', '[B] | - | [Em] | - |', '- | - | [Em] | - |', '- | - |'] },
     { name: 'Song 1 · ඔබ මුලින් දුටුව දින මා', lines: ['[Em]ඔබ මුලින් දුටුව දින මා', '[Am]මුළු හදවතින්ම දැනුණා', '[G]මතකයි ඒ දිනේ [D]රහසින් [C]බැඳුණා [B]ආදරේ [Em]', '[Em]ආදරේ', '[Em]සිත ඔබ ළඟින්ම රැඳුණා', '[Am]මට කියා දෙන්න සිතුණා', '[G]තවත් පවසා ගනු බෑ [D]මහදේ [C] [D]', '[Em]ආදරේ ආදරේ ආදරේ', '[Em]ආදරේ [G]ආදරේ [Am]ආදරේ [D]ආදරේ [Em]', '[C]ආදරේ [G]ආදරේ [Am]ආදරේ [Bm]ආදරේ [Em]', '[G]ගන්නට ඔබේ අත [D]දෙනවාද ඔබේ හිත [Am] [Em]', '[C]සඟවා ගනු බෑනේ [D]ආදරේ [Em]', '[G]ගන්නට ඔබේ අත [D]දෙනවාද ඔබේ හිත [Am] [Em]', '[C]සඟවා ගනු බෑනේ [D]ආදරේ [Em]'] },
     { name: 'Song 1 · Transition', lines: ['[Em] | - | [C] | - |', '[D] | - | [Em] | - |', '[C] | - | [A] | - |', '[D] | [C] | [Em] | - |'] },
@@ -201,7 +205,7 @@ export const songs: Song[] = [
     { name: 'Song 5 · Verse', lines: ['[D]පස්සා පාන අග ගාගෙන පිරුවට ඇඳලා [A]', '[A]මොනර පිලෙන් සෑදූ කාවඩි කර උඩ තියලා [D]', '[D]ජෝතිදාරේ රිද්මේ අනුව පාදය තබලා [A]', '[A]ඉතින් දෝස භංග වෙන්න නටමු මැදට වැදිලා [D]'] },
     { name: 'Song 5 · Chorus · repeat', lines: ['[D]නාන් දීන් තිලක නදින්', '[Bm]කොහොඹ කලේ ඔළුවේ තියන්', '[D]මෝලම් පාරට [A]නටලා', '[A]තාලම් නාග සලන්', 'කෝවිල් බෙරේ කරේ බැඳන්', '[A]කෝලන් ඔක්කොම [D]දමලා', '[D] [Em] [F#m] [G] [A]', '[D]දෝතින් පඬුරු අරන්', '[Bm]භාර හාර ඔප්පු කරන්', '[D]කතරගම දෙවිඳුන්ට [A]වැඳලා', '[A]මල්ලියේ පෝලිං ගැහිලා වරෙන්', 'සුවඳ මොට්ටු තිලක තියන්', '[A]නටන්න කාවඩි [D]බයිලා'] },
   ] },
-  { id: 'sanda-walawan-nonstop', title: 'සඳ වළාවන් නොනවතින ගීත', romanized: 'Sanda Walawan Nonstop', artist: 'Nonstop medley', category: 'Nonstop', key: 'E', color: 'blue', sections: [
+  { id: 'sanda-walawan-nonstop', title: 'සඳ වළාවන් නොනවතින ගීත', romanized: 'Sanda Walawan Nonstop', artist: 'Nonstop medley', categories: ['Nonstop'], key: 'E', color: 'blue', sections: [
     { name: 'Song 1 · Intro · E', lines: ['[E] | - | [A] | - |', '[E] | - | [A] | - |', '[B] | - | [C#m] | - |', '[B] | [B7] | [E] | - |'] },
     { name: 'Song 1 · Chorus', lines: ['[E]සඳ වළාවන් [C#m]පාවුණාවේ [A]', 'වැල්ලේ මා තනිවූ වේලේ [E]', '[F#m]ඇය එන්නෙදෝ [E]මග එන්නෙදෝ [F#m]', '[E]සිතෙහි නම් [B7]සැකයක් ඇතේ [E]'] },
     { name: 'Song 1 · Interlude', lines: ['[E] | - | [A] | - |', '[E] | - | [A] | - |', '[B] | - | [C#m] | - |', '[B] | [B7] | [E] | - |'] },
@@ -226,7 +230,7 @@ export const songs: Song[] = [
     { name: 'Song 6 · Verse 2', lines: ['[C]මහා බඹු කොටා ඇති ඉරණම [F]සැනසුණේ', '[G]කාගේද කවුරුද [Em]දන්නේ [C] [C7]', '[F]ජීවන ගමන් මගේ', '[C]මාවත වෙනස් නොවේ [D]අද රෑ විනෝද [G]වන්නේ', '[C]සැණකෙළියේ [G]සඳ එළියේ [F]දිමුතු [G]ලතාවයි [C]', '[C]සිලි සිලියේ [G]සියුමැලියේ [F]ඔමරි [G]හිනාවයි [C]', '[F]ඔමරි හිනාවයි [C]ඔමරි හිනාවයි', '[C]සැණකෙළියේ [G]සඳ එළියේ [F]දිමුතු [G]ලතාවයි [C]'] },
     { name: 'Song 6 · Ending', lines: ['[C] | - | - | [G] |', '- | - | - | [C] |', '- | - | - | [G] |', '- | - | [C] | - |', '- | - | - |'] },
   ] },
-  { id: 'menike-sinawe-nonstop', title: 'මැණිකේ ඔබේ සිනාවේ නොනවතින ගීත', romanized: 'Menike Obe Sinawe Nonstop', artist: 'Nonstop medley', category: 'Nonstop', key: 'D', color: 'yellow', sections: [
+  { id: 'menike-sinawe-nonstop', title: 'මැණිකේ ඔබේ සිනාවේ නොනවතින ගීත', romanized: 'Menike Obe Sinawe Nonstop', artist: 'Nonstop medley', categories: ['Nonstop'], key: 'D', color: 'yellow', sections: [
     { name: 'Song 1 · Intro', lines: ['[D] | - | - | - |', '- | - | - | - |', '[A] | [D] | [A] | [D] |', '- | - | - | - |'] },
     { name: 'Song 1 · Chorus', lines: ['[D]මැණිකේ ඔබේ සිනාවේ', '[F#m]දියවැල් ගලා ගියාවේ', '[Bm]නාමල් [A]පිපී උදාවේ', '[D]ආදරේ ඔබේ කතාවේ'] },
     { name: 'Song 1 · Verse', lines: ['[D]මිහිරේ ඔය පතාවේ', 'මේ ගමන මේ දුර [A]ආවේ [D]', '[G]පිළිගන්නකෝ දයාවේ', '[A]මා ඔබේ සුපෙම් ලතාවේ [D]', '[Bm]පිළිගන්නකෝ [A]දයාවේ', '[A7]මා ඔබේ සුපෙම් ලතාවේ [D]'] },
@@ -239,7 +243,7 @@ export const songs: Song[] = [
     { name: 'Song 3 · Intro · key F', lines: ['[F] | - | - | - |'] },
     { name: 'Song 3 · Chorus', lines: ['[F]පෙම් ලොවේ [C7]පුරා [C]ඔබ සෙව්වා [F]සුදා', 'මල් මාල ගොතා [C]පළඳන්න ගෙලේ [F]දාලා', '[C7]ගේ ගාව [C]දොලේ මල් පිපුණු [F]කැලේ', 'එනකන් සිටියා [C]ඔබ කොහෙද ගියේ [F]දාලා', '[C]අත ගන්න ඔබේ මම විඳපු [F]දුකේ', '[Bb]හැටි දන්නේ මේ මා [F]විතරයි', '[C]අත ගන්න ඔබේ මම විඳපු [F]දුකේ', '[Bb]හැටි දන්නේ මේ මා [F]විතරයි', '[C7]ඔබ දැක [C]නොබලා මට ඉන්නට [F]බෑ', 'ඒ හින්දා තමයි [C]මම එන්නේ ඔබව [F]සොයා', '[F]පෙම් ලොවේ [C7]පුරා [C]ඔබ සෙව්වා [F]සුදා', 'මල් මාල ගොතා [C]පළඳන්න ගෙලේ [F]දාලා'] },
   ] },
-  { id: 'wasantha-senakeliya-nonstop', title: 'වසන්ත සැණකෙළි නොනවතින ගීත', romanized: 'Wasantha Senakeliya Nonstop', artist: 'Nonstop medley', category: 'Nonstop', key: 'C', color: 'peach', sections: [
+  { id: 'wasantha-senakeliya-nonstop', title: 'වසන්ත සැණකෙළි නොනවතින ගීත', romanized: 'Wasantha Senakeliya Nonstop', artist: 'Nonstop medley', categories: ['Nonstop'], key: 'C', color: 'peach', sections: [
     { name: 'Song 1 · Chorus', lines: ['[C]දවසක් දා රෑ වසන්ත [G]සැණකෙළියේ [C]', 'දෙනෝ දහක් මැද ඒ [G]රුවමයි දුටුවේ [C]', '[F]සවන් පිනූ සත්සර [C]මැද්දේ', '[G]ඇයගේ ගී හඬ මට [C]ඇසුණේ', '[C]මා සිත හඬවා ඇයි ඇය [G7]යන්න ගියේ [C]', '[C]මා සිත හඬවා ඇයි ඔහු [G]යන්න ගියේ [C]'] },
     { name: 'Song 1 · Verse', lines: ['[C]කලබල නගරේ යද්දී [G]මද්දහනේ [C]', '[C]නොසිතූ ලෙස ඔහු මා [G]අසලින් ඇදුණේ [C]', '[F]සවන් පෙළූ රිය හඬ [C]මැද්දේ', '[G]ඇයගේ ගී හඬ මට [C]ඇසුණේ', '[C]මා සිත හඬවා ඇයි ඔහු [G]යන්න ගියේ [C]', '[C]මා සිත හඬවා ඇයි ඔහු [G]යන්න ගියේ [C]', '[F]හැමදා නින්දේ සිහින වැලේ [Dm]සැඟවෙන්නේ [C]', '[C]ඇයි සිත රිදවන්නේ කිසිවක් [G]නොකියන්නේ [C] [C7]', '[F]ඇය සිත වෙනතක [Dm]බැඳිලාදෝ නෑ දන්නේ [C]', '[Am]කොතනද නවතින්නේ [D]කවුරුද දන්නේ [G] [G7]'] },
     { name: 'Song 1 · Chorus · repeat', lines: ['[C]දවසක් දා රෑ වසන්ත [G]සැණකෙළියේ [C]', 'දෙනෝ දහක් මැද ඒ [G]රුවමයි දුටුවේ [C]', '[F]සවන් පිනූ සත්සර [C]මැද්දේ', '[G]ඇයගේ ගී හඬ මට [C]ඇසුණේ', '[C]මා සිත හඬවා ඇයි ඇය [G7]යන්න ගියේ [C]'] },
@@ -258,13 +262,14 @@ export const songs: Song[] = [
   ] },
   ...additionalSongs,
   ...christmasAndOtherSongs,
-  { id: 'guru-paata-handaawe', title: 'ගුරු පාට හැන්දෑවේ', romanized: 'Guru Paata Handaawe', artist: 'Senaka Batagoda · Sereena Venus version', category: 'Slow', key: 'D', beat: '4/4', capo: 1, color: 'sage', sections: [
+  malPitaMal,
+  { id: 'guru-paata-handaawe', title: 'ගුරු පාට හැන්දෑවේ', romanized: 'Guru Paata Handaawe', artist: 'Senaka Batagoda · Sereena Venus version', categories: ['Slow'], key: 'D', beat: '4/4', capo: 1, color: 'sage', sections: [
     { name: 'Verse 1', lines: ['[D]නුඹ සිත සතුටින් නම්', '[C]ඒක මට [G]හොඳින් [D]දැනේ', '[D]නුඹ සිත හඬනවා නම්', '[C]මට ඉවසන්නට [G]බැරි [D]වෙයි', '[C]වැඩි පුර හිතන්න හිත ඉඩ [G]නෑ', '[C]හිතුවත් එහි වැඩි [G]වෙනසක් [D]නෑ', '[C]මම නුඹමයි මම [G]මමමයි', '[A7]එනමුදු අපි එකමයි'] },
     { name: 'Chorus', lines: ['[D]ගුරු පාට හැන්දෑවේ', 'නුඹේ රුව මැවේ නම්', '[D]ගුරු පාරේ මේ යාමේ', 'කවුරුත්ම නැති නම්', 'මම ඉන්න තනියෙන් [G]', '[Em]නෑ වෙන්නේ අඳුරින් [D]', '[A]තනිකමට සී පද කියනම් [D]', '[D]ඉසුරුමුණියේ තාම පෙම්බස් දොඩයි නම්', '[D]දුර පෙනෙන ක්ෂිතිජයද', 'තවත් එතන නම්', '[D]සඳ එළියේ නැහැවී [G]', '[Em]තරු අතරේ තනි වී [D]', '[A]ඉගිලෙන්න මං හරිම ආසයි [D]'] },
     { name: 'Verse 1 · repeat', lines: ['[D]නුඹ සිත සතුටින් නම්', '[C]ඒක මට [G]හොඳින් [D]දැනේ', '[D]නුඹ සිත හඬනවා නම්', '[C]මට ඉවසන්නට [G]බැරි [D]වෙයි', '[C]වැඩි පුර හිතන්න හිත ඉඩ [G]නෑ', '[C]හිතුවත් එහි වැඩි [G]වෙනසක් [D]නෑ', '[C]මම නුඹමයි මම [G]මමමයි', '[A7]එනමුදු අපි එකමයි'] },
     { name: 'Chorus · repeat', lines: ['[D]ගුරු පාට හැන්දෑවේ', 'නුඹේ රුව මැවේ නම්', '[D]ගුරු පාරේ මේ යාමේ', 'කවුරුත්ම නැති නම්', 'මම ඉන්න තනියෙන් [G]', '[Em]නෑ වෙන්නේ අඳුරින් [D]', '[A]තනිකමට සී පද කියනම් [D]', '[D]ඉසුරුමුණියේ තාම පෙම්බස් දොඩයි නම්', '[D]දුර පෙනෙන ක්ෂිතිජයද', 'තවත් එතන නම්', '[D]සඳ එළියේ නැහැවී [G]', '[Em]තරු අතරේ තනි වී [D]', '[A]ඉගිලෙන්න මං හරිම ආසයි [D]'] },
   ] },
-  { id: 'nidi-nathi-raya', title: 'නිදි නැති රැය පුරාවට', romanized: 'Nidi Nathi Raya Purawata', artist: 'Senaka Batagoda · Sereena Venus version', category: 'Slow', key: 'D', beat: '6/8', color: 'blue', sections: [
+  { id: 'nidi-nathi-raya', title: 'නිදි නැති රැය පුරාවට', romanized: 'Nidi Nathi Raya Purawata', artist: 'Senaka Batagoda · Sereena Venus version', categories: ['Slow'], key: 'D', beat: '6/8', color: 'blue', sections: [
     { name: 'Chorus', lines: ['[D]නිදි නැති රැය පුරාවට කිසි නිමක් [G]නැති', '[D]සිතිවිලි සයුරටත් වැඩි මිස අඩුත් [G]නැති', '[A]අවසානයේදී ඒ හැම බොඳ මීදුමක් සේ', 'ඈතට [G]පාවී පාවී [A]ගිය හැටි [D]මතකයි'] },
     { name: 'Verse 1', lines: ['[D]ජීවිතයේ මේ විදියට ප්‍රාර්ථනා [G]පුරවාගෙන', '[D]කාලය තුළ දිව [Em]යන[A7]වා', '[D]කළ කී දේවල් පමණක් පසුපස වාගේ [G]දැනෙනවා', '[D]සෙවණැල්ලක් [A7]වගේ [D]'] },
     { name: 'Chorus · repeat', lines: ['[D]නිදි නැති රැය පුරාවට කිසි නිමක් [G]නැති', '[D]සිතිවිලි සයුරටත් වැඩි මිස අඩුත් [G]නැති', '[A]අවසානයේදී ඒ හැම බොඳ මීදුමක් සේ', 'ඈතට [G]පාවී පාවී [A]ගිය හැටි [D]මතකයි'] },
@@ -274,7 +279,7 @@ export const songs: Song[] = [
     { name: 'Verse 1 · repeat', lines: ['[D]ජීවිතයේ මේ විදියට ප්‍රාර්ථනා [G]පුරවාගෙන', '[D]කාලය තුළ දිව [Em]යන[A7]වා', '[D]කළ කී දේවල් පමණක් පසුපස වාගේ [G]දැනෙනවා', '[D]සෙවණැල්ලක් [A7]වගේ [D]'] },
     { name: 'Ending', lines: ['[D] | - | [Em] | - |', '[A] | - | [D] | - |', '[D] | - | [Em] | - |', '[A] | - | [G] | [D] |'] },
   ] },
-  { id: 'hanga-gal-lene', title: 'හංගා ගල් ලෙනේ', romanized: 'Hanga Gal Lene', artist: 'H. R. Jothipala', category: 'Baila', key: 'G', beat: '2/4', color: 'peach', sections: [
+  { id: 'hanga-gal-lene', title: 'හංගා ගල් ලෙනේ', romanized: 'Hanga Gal Lene', artist: 'H. R. Jothipala', categories: ['Baila'], key: 'G', beat: '2/4', color: 'peach', sections: [
     { name: 'Intro', lines: ['[G] | - | [Am] | - |', '[D] | - | - | [G] |', '[G] | - | [Am] | - |', '[D] | - | - | [G] |'] },
     { name: 'Chorus', lines: ['[G]හංගා ගල් ලෙනේ [C]ඉන්න [G]කුමරි[D]යේ', '[D]විරු පෙම් කුමරා [G]ඔබේ', '[G]ගංගා [C]අසු අර [G]කඳුහෙල් පසු කරන් [D]', '[D]එනවා කුමරි[G]යේ', '[G]හංගා ගල් ලෙනේ [C]ඉන්න [G]කුමරි[D]යේ', '[D]විරු පෙම් කුමරා [G]ඔබේ', '[G]ගංගා [C]අසු අර [G]කඳුහෙල් පසු කරන් [D]', '[D]එනවා කුමරි[G]යේ'] },
     { name: 'Interlude', lines: ['[G] | - | [Am] | - |', '[D] | - | - | [G] |', '[G] | - | [Am] | - |', '[D] | - | - | [G] |'] },
@@ -284,7 +289,7 @@ export const songs: Song[] = [
     { name: 'Verse 2', lines: ['[G]ඊයේ වගේ හමුවන්න ආසයි [G7]සැඳෑවේ [C]', '[D]බාධා මකා දමා [G]', '[G]ආදර වසන්තයේ [Am] [D]', '[D]එන්නම් ඔයා සොයා [G]'] },
     { name: 'Chorus · repeat', lines: ['[G]හංගා ගල් ලෙනේ [C]ඉන්න [G]කුමරි[D]යේ', '[D]විරු පෙම් කුමරා [G]ඔබේ', '[G]ගංගා [C]අසු අර [G]කඳුහෙල් පසු කරන් [D]', '[D]එනවා කුමරි[G]යේ', '[G]හංගා ගල් ලෙනේ [C]ඉන්න [G]කුමරි[D]යේ', '[D]විරු පෙම් කුමරා [G]ඔබේ', '[G]ගංගා [C]අසු අර [G]කඳුහෙල් පසු කරන් [D]', '[D]එනවා කුමරි[G]යේ'] },
   ] },
-  { id: 'mage-pelpathe', title: 'මගේ පැල්පතේ මා අඳුරේ වෙලී මා', romanized: 'Mage Pel Pathe Ma Andure Welee Ma', artist: 'Clarence Wijewardana', category: 'Slow', key: 'E', beat: '4/4', bpm: 80, duration: '3:00', color: 'lavender', sections: [
+  { id: 'mage-pelpathe', title: 'මගේ පැල්පතේ මා අඳුරේ වෙලී මා', romanized: 'Mage Pel Pathe Ma Andure Welee Ma', artist: 'Clarence Wijewardana', categories: ['Slow'], key: 'E', beat: '4/4', bpm: 80, duration: '3:00', color: 'lavender', sections: [
     { name: 'Chorus', lines: ['[E]මගේ පැල්පතේ මා අඳුරේ වෙලී [A]මා', 'තනියේ [B]ගැලී මා ගයමි [E]මෙසේ', 'කඳුළයි සිනහවයි ඔබගේ කතාව[A]යි', 'ගමනේ [B]ලතාවයි සිහිවේ [E]හදේ'] },
     { name: 'Interlude', lines: ['[A] | [B] | [A] | [E] |', '[A] | [B] | - | [E] |'] },
     { name: 'Verse 1', lines: ['[E]මගේ ජීවිතේ [A]ඔබ නිසා ඈත වෙන් [E]වී', 'කවදත් [B]ඔබයි ආදරේ මට ළං [E]වී', 'මගේ [A]සිතේ සැනසුමක් ඇති වේ [E]නම්', 'ඒ ඔබ [F#]ගෙනයි [B]ආදරේ සැක නෑ [E]දැන්'] },

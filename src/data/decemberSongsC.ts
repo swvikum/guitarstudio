@@ -14,7 +14,7 @@ const mata = [
 ];
 
 export const decemberSongsC: Song[] = [
-  { id: 'nil-ahasata-gini-thiyanna', title: 'නිල් අහසට ගිනි තියන්න', romanized: 'Nil Ahasata Gini Thiyanna', artist: 'Dimuthu Kalinga', category: 'Slow', key: 'Am', color: 'blue', sections: [
+  { id: 'nil-ahasata-gini-thiyanna', title: 'නිල් අහසට ගිනි තියන්න', romanized: 'Nil Ahasata Gini Thiyanna', artist: 'Dimuthu Kalinga', categories: ['Slow'], key: 'Am', color: 'blue', sections: [
     part('Chorus', nil), part('Intro', ['| [Am] | - | - | - |', '| [E] | - | - | - |', '| [Am] | - | - | [E] |', '| [E] | - | - | [Am] |', '| [Am] | - | - | - |']), repeat(nil),
     part('Verse 1', [
       '[Am]ඉර ගිය සඳ [E]හොරකම් කරන් [Am]එන්න', '[Am]ආදරයෙන් [D]කියනවා මට අහන් [Am]ඉන්න',
@@ -25,7 +25,7 @@ export const decemberSongsC: Song[] = [
       '[Am]හීන නො[C]දුටු දස[Dm]ක [E]සුව විඳින්න ල[Am]බයි [G]ආදරේ අර[E]ගෙන බලන්න [A]',
     ]), repeat(nil),
   ] },
-  { id: 'mata-kiyanna', title: 'මට කියන්න', romanized: 'Mata Kiyanna Hemadeyakma', artist: 'Nadeeka Jayawardana', category: 'Slow', key: 'A', beat: '2/4', color: 'lavender', sections: [
+  { id: 'mata-kiyanna', title: 'මට කියන්න', romanized: 'Mata Kiyanna Hemadeyakma', artist: 'Nadeeka Jayawardana', categories: ['Slow'], key: 'A', beat: '2/4', color: 'lavender', sections: [
     part('Chorus', mata),
     part('Verse 1', [
       'ඔ[A]බේ නෙතු [F#m]අගින්, රැ[D]ඳෙන කඳු[E]ල', 'මෙනෙ[A]හි කරමින් [F#m]ඇඬවෝ [D]සිති[E]න්',
