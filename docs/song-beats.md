@@ -46,3 +46,15 @@ Beat values are time signatures reported by chord-sheet sources, not BPM. A sour
 | Love Will Keep Us Alive, G practice excerpt | Unverified | Owner-supplied Guitaran image, December 2026. Chord-only excerpt; not a full recording transcription. |
 
 | Mal Pita Mal, Am | 4/4 | User-supplied text chart; matching meter and Am arrangement: [ChordsLankaLK](https://chordslankalk.com/song_view.php?song_id=14). [Artist release](https://www.youtube.com/watch?v=DONKo8N6HZE) credits Amal Perera (performer), Kasun Kalhara (composer), and Chaminda Rathnasooriya (lyricist). The chorus-first order and written repeats are scrolling aids, not a transcription of the recording's section order. Slow is a browsing label for this arrangement. No BPM or capo inferred. |
+
+### 17 December supplied charts
+
+The charts use the owner-supplied text or Guitar JAY screenshots, not the lyrics of the linked recordings. Keys are arrangement keys. Repeated choruses and placement of shared interludes are expanded for scrolling practice, not claimed as recording timelines.
+
+| Song | Arrangement key and meter | Meter and artist reference |
+| --- | --- | --- |
+| Tharuka Pelin Eha | E, 6/8 | Supplied chart; [matching E and 6/8 arrangement](https://strumfy.com/en/song/samitha-mudunkotuwa-athula-adhikari/tharuka-pelin-eha-1446). Sinhala rendering of the supplied romanised chart; the combined B/B7 cue is shown as consecutive chord markers, and final E7 is parenthesised as supplied. |
+| Podi Duwage Sina Walai | G, 6/8 | Meter and Calypso notation printed on supplied Guitar JAY chart; [Somathilaka Jayamaha recording](https://www.youtube.com/watch?v=kDibjApt0fU). Shared intro/interlude and first-pass-only verse bars are expanded. |
+| Golu Hadawatha Wiwara Karanna | D, 6/8 | Meter and Calypso notation printed on supplied Guitar JAY chart; [Paul Fernando recording](https://music.apple.com/us/song/1753362955). Not the film theme of the same title. |
+| Sudu Manike Mage Manike | D, 6/8 | Meter and Calypso notation printed on supplied Guitar JAY chart; [Clarence Wijewardena recording](https://music.apple.com/us/album/sudu-manike-single/1690779088). |
+| Athugala Wehera Wadina | G, 6/8 | Meter printed on supplied Guitar JAY chart; [Chamara Weerasinghe recording](https://www.youtube.com/watch?v=U57z2OxIiSQ). The secular song is not classified as a hymn. |
