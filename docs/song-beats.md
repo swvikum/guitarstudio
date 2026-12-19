@@ -58,3 +58,7 @@ The charts use the owner-supplied text or Guitar JAY screenshots, not the lyrics
 | Golu Hadawatha Wiwara Karanna | D, 6/8 | Meter and Calypso notation printed on supplied Guitar JAY chart; [Paul Fernando recording](https://music.apple.com/us/song/1753362955). Not the film theme of the same title. |
 | Sudu Manike Mage Manike | D, 6/8 | Meter and Calypso notation printed on supplied Guitar JAY chart; [Clarence Wijewardena recording](https://music.apple.com/us/album/sudu-manike-single/1690779088). |
 | Athugala Wehera Wadina | G, 6/8 | Meter printed on supplied Guitar JAY chart; [Chamara Weerasinghe recording](https://www.youtube.com/watch?v=U57z2OxIiSQ). The secular song is not classified as a hymn. |
+
+### You Raise Me Up
+
+This user-supplied chart starts in G and moves to A and B♭. Its metre is not printed; [Nicholas Rio’s published arrangement](https://nicholasrio.com/wp-content/uploads/2025/10/You-Raise-Me-Up-SATB-arr.-Nicholas-Rio.pdf) uses 4/4, but that is not confirmation of the supplied chart’s metre. The lyricist is Brendan Graham and the composer is Rolf Løvland; see [Josh Groban’s official recording credits](https://www.youtube.com/watch?v=9XtKATPm6oU). The first chorus is shown at the top for practice and repeated after the verse to preserve the sheet’s progression through all three keys.
