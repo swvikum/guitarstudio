@@ -2,6 +2,7 @@ import { additionalSongs } from './additionalSongs';
 import { christmasAndOtherSongs } from './christmasAndOtherSongs';
 import { malPitaMal } from './malPitaMal';
 import { decemberSongsD } from './decemberSongsD';
+import { youRaiseMeUp } from './youRaiseMeUp';
 
 export const songCategories = ['Baila', 'Nonstop', 'Slow', 'Acoustic', 'English', 'Hindi', 'Christmas Carols', 'Hymns', 'Others'] as const;
 export type SongCategory = (typeof songCategories)[number];
@@ -265,6 +266,7 @@ export const songs: Song[] = [
   ...christmasAndOtherSongs,
   malPitaMal,
   ...decemberSongsD,
+  youRaiseMeUp,
   { id: 'guru-paata-handaawe', title: 'ගුරු පාට හැන්දෑවේ', romanized: 'Guru Paata Handaawe', artist: 'Senaka Batagoda · Sereena Venus version', categories: ['Slow'], key: 'D', beat: '4/4', capo: 1, color: 'sage', sections: [
     { name: 'Verse 1', lines: ['[D]නුඹ සිත සතුටින් නම්', '[C]ඒක මට [G]හොඳින් [D]දැනේ', '[D]නුඹ සිත හඬනවා නම්', '[C]මට ඉවසන්නට [G]බැරි [D]වෙයි', '[C]වැඩි පුර හිතන්න හිත ඉඩ [G]නෑ', '[C]හිතුවත් එහි වැඩි [G]වෙනසක් [D]නෑ', '[C]මම නුඹමයි මම [G]මමමයි', '[A7]එනමුදු අපි එකමයි'] },
     { name: 'Chorus', lines: ['[D]ගුරු පාට හැන්දෑවේ', 'නුඹේ රුව මැවේ නම්', '[D]ගුරු පාරේ මේ යාමේ', 'කවුරුත්ම නැති නම්', 'මම ඉන්න තනියෙන් [G]', '[Em]නෑ වෙන්නේ අඳුරින් [D]', '[A]තනිකමට සී පද කියනම් [D]', '[D]ඉසුරුමුණියේ තාම පෙම්බස් දොඩයි නම්', '[D]දුර පෙනෙන ක්ෂිතිජයද', 'තවත් එතන නම්', '[D]සඳ එළියේ නැහැවී [G]', '[Em]තරු අතරේ තනි වී [D]', '[A]ඉගිලෙන්න මං හරිම ආසයි [D]'] },
