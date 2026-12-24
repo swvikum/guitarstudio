@@ -62,3 +62,13 @@ The charts use the owner-supplied text or Guitar JAY screenshots, not the lyrics
 ### You Raise Me Up
 
 This user-supplied chart starts in G and moves to A and B♭. Its metre is not printed; [Nicholas Rio’s published arrangement](https://nicholasrio.com/wp-content/uploads/2025/10/You-Raise-Me-Up-SATB-arr.-Nicholas-Rio.pdf) uses 4/4, but that is not confirmation of the supplied chart’s metre. The lyricist is Brendan Graham and the composer is Rolf Løvland; see [Josh Groban’s official recording credits](https://www.youtube.com/watch?v=9XtKATPm6oU). The first chorus is shown at the top for practice and repeated after the verse to preserve the sheet’s progression through all three keys.
+
+### Christmas Day supplied charts
+
+The supplied charts are in D, D and G respectively. The extra practice chorus and expanded repeats are scrolling aids, not a verified recording timeline; no lyrics, chord changes or missing passages have been reconstructed. Meter, capo and BPM were not supplied.
+
+| Song | Meter | Credits and arrangement notes |
+| --- | --- | --- |
+| O Come All Ye Faithful | Unverified | [Traditional hymn attribution](https://hymnary.org/text/o_come_all_ye_faithful_joyful_and_triump): John Francis Wade / Frederick Oakeley. The supplied second refrain differs from published versions; its specific arrangement is unidentified. |
+| Silent Night (with Saviour King) | Unverified | [Hillsong Worship arrangement](https://hillsong.com/music/worship/christmas-the-peace-project/silent-night-with-saviour-king/lyrics), with the Saviour King chorus credited to Mia Fieldes and Marty Sampson. The simplified D chart does not print the meter. |
+| Feliz Navidad | Unverified | José Feliciano; [publisher listing](https://www.musicnotes.com/sheetmusic/jos%C3%A9-feliciano/feliz-navidad/MN0098245_D5) identifies the song, but the supplied G chart does not print the meter. Spanish and English; secular Christmas song. Extraneous article heading removed. |
